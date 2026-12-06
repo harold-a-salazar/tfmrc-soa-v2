@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFMRC SOA Portal</title>
+<meta name="theme-color" content="#5C4AB7">
+<link rel="preconnect" href="https://firestore.googleapis.com">
+<link rel="preconnect" href="https://www.gstatic.com">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://drive.google.com">
+<link rel="preconnect" href="https://lh3.googleusercontent.com">
+<link rel="dns-prefetch" href="https://api.qrserver.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pu:#5C4AB7;--pu2:#4A3A9E;--pu-t:#EFEDF9;--lav:#F2F1FA;--lime:#C8E878;--lime-t:#EEF6D4;
+  --ink:#15131D;--pink:#D9578D;--pink-t:#FBE2EF;--bg:#F6F4FC;--text:#1D2237;--muted:#7C7790;
+  --line:#E7E4F2;--ok:#1F8A57;--ok-t:#E2F4EA;--warn:#B9741F;--warn-t:#FDF0DC;--r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);font-size:14px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+a{color:var(--pu)}
+
+/* ---------- header ---------- */
+.top{background:var(--pu);color:#fff;display:flex;align-items:center;gap:18px;padding:16px 28px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px}
+.hann{display:block;background:url(data:image/png;base64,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) no-repeat center/contain;width:94px;height:44px}
+.wm b{display:block;font-weight:800;letter-spacing:.3em;font-size:15px;line-height:1}
+.wm span{display:block;font-weight:300;letter-spacing:.14em;font-size:11px;margin-top:5px}
+.vdiv{width:1px;height:42px;background:rgba(255,255,255,.35)}
+.ttl h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.01em}
+.ttl p{margin:3px 0 0;color:var(--lime);font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.top .right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.asof{font-size:12px;text-align:right;line-height:1.35;opacity:.95}
+.asof b{display:block;font-size:13px}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:9px;padding:7px 12px;cursor:pointer;font-weight:600}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.strip{height:5px;background:var(--lime)}
+
+/* ---------- layout ---------- */
+.wrap{padding:20px 28px 48px;max-width:1680px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.filters{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;padding:16px 18px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:130px}
+.fld label,.lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+select,input[type=text],input[type=number],input[type=date],input[type=search],textarea{
+  border:1px solid #D9D5E8;border-radius:10px;padding:9px 12px;background:#fff;outline:none;min-height:40px}
+select:focus,input:focus,textarea:focus{border-color:var(--pu);box-shadow:0 0 0 3px rgba(92,74,183,.15)}
+.f-search{flex:1;min-width:200px}
+.seg{display:inline-flex;border:1px solid #D9D5E8;border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:9px 14px;cursor:pointer;font-weight:600;color:var(--text)}
+.seg button.on{background:var(--pu);color:#fff}
+.btn{border:0;border-radius:10px;padding:9px 15px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:7px;min-height:40px;white-space:nowrap}
+.btn svg{width:16px;height:16px}
+.btn-pu{background:var(--pu);color:#fff}.btn-pu:hover{background:var(--pu2)}
+.btn-out{background:#fff;border:1px solid #D2CDE6;color:var(--pu)}.btn-out:hover{background:var(--pu-t)}
+.btn-lime{background:var(--lime);color:var(--ink)}
+a.btn{text-decoration:none}
+a.btn-lime:hover{filter:brightness(1.05)}
+.btn-danger{background:#fff;border:1px solid #F0C3D6;color:var(--pink)}.btn-danger:hover{background:var(--pink-t)}
+.btn-sm{min-height:32px;padding:6px 11px;font-size:13px;border-radius:8px}
+.ml-auto{margin-left:auto}
+
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:16px 0}
+.kpi{padding:14px 16px}
+.kpi .k{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:800;margin-top:6px;letter-spacing:-.01em}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:2px}
+.kpi.acc{border-left:4px solid var(--pu)}.kpi.pink .v{color:var(--pink)}.kpi.ok .v{color:var(--ok)}
+
+.main{display:grid;grid-template-columns:360px 1fr;gap:16px;align-items:start;margin-top:16px}
+.list{display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 120px);overflow:auto;padding-right:2px;position:sticky;top:12px}
+.soa-card{padding:14px 15px;cursor:pointer;transition:.15s;border-left:4px solid transparent}
+.soa-card:hover{border-color:var(--line);box-shadow:0 4px 18px rgba(40,30,90,.07)}
+.soa-card.sel{border-left-color:var(--pu);background:#FCFBFF;box-shadow:0 4px 18px rgba(92,74,183,.13)}
+.r1{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.nm{font-weight:800;font-size:15px}
+.r2{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.r3{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:12.5px}
+.r3 b{font-size:16px;font-weight:800}
+.bar{height:6px;background:var(--pu-t);border-radius:9px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pu);border-radius:9px}
+.r4{font-size:12px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between}
+.mine{margin-top:9px;padding:7px 10px;border-radius:9px;background:var(--lime-t);font-size:12.5px;display:flex;justify-content:space-between;align-items:center}
+
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;letter-spacing:.02em;white-space:nowrap}
+.b-open{background:var(--pu-t);color:var(--pu)}
+.b-overdue{background:var(--pink-t);color:var(--pink)}
+.b-settled{background:var(--ok-t);color:var(--ok)}
+.b-draft{background:#EEEDF2;color:#77738A}
+.b-paid{background:var(--ok-t);color:var(--ok)}
+.b-partial{background:var(--warn-t);color:var(--warn)}
+.b-unpaid{background:var(--pink-t);color:var(--pink)}
+.b-holder{background:var(--lime-t);color:#4E6A12}
+.b-soon{background:var(--warn-t);color:var(--warn)}
+.b-muted{background:#F1F0F5;color:var(--muted)}
+button.badge{border:0;cursor:pointer}
+
+/* avatars */
+.av{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--pu-t);color:var(--pu);font-weight:800;font-size:12px;overflow:hidden;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.av.xs{width:20px;height:20px;font-size:8px;border-width:1px}
+.av.sm{width:26px;height:26px;font-size:10px}
+.av.lg{width:48px;height:48px;font-size:15px}
+.av.xl{width:58px;height:58px;font-size:17px}
+
+/* detail */
+.detail{padding:20px 22px;min-height:420px}
+.d-head{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.d-title{font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.d-meta{display:flex;align-items:center;gap:9px;margin-top:10px;font-size:13px}
+.d-meta2{margin-top:6px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.d-meta2 b{color:var(--text)}
+.d-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
+.d-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.st{background:var(--lav);border-radius:12px;padding:11px 14px}
+.st .k{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.st .v{font-size:19px;font-weight:800;margin-top:4px}
+.st.p .v{color:var(--pink)}.st.g .v{color:var(--ok)}
+.tabs{display:flex;gap:4px;margin:20px 0 14px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:10px 14px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--pu);border-bottom-color:var(--pu)}
+.tabs .cnt{background:var(--pu-t);color:var(--pu);border-radius:99px;padding:1px 7px;font-size:11px;margin-left:4px}
+.tabs .cnt.red{background:var(--pink);color:#fff}
+
+.bill{border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
+.bill-h{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--ink);color:#fff;flex-wrap:wrap}
+.bill-h .loc{font-weight:800;font-size:15px}
+.bill-h .ty{font-size:11px;background:rgba(255,255,255,.14);padding:2px 8px;border-radius:99px}
+.bill-h .meta{font-size:12px;opacity:.8}
+.bill-h .tot{margin-left:auto;font-weight:800;font-size:16px}
+.bill-h .ib{color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}
+.bill-h .ib:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.bill-h .ib.del:hover{background:var(--pink);color:#fff;border-color:var(--pink)}
+.bill-h small{font-size:12px;opacity:.85}
+table{width:100%;border-collapse:collapse}
+.tbl th{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 12px;background:var(--lav);border-bottom:1px solid var(--line)}
+.tbl td{padding:9px 12px;border-bottom:1px solid #F0EEF6;vertical-align:middle}
+.tbl tr:hover td{background:#FCFBFF}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c{text-align:center}
+.b{font-weight:700}
+.iname{font-weight:600}
+.neg{color:var(--pink)!important}
+.tbl tr.qsel td{background:var(--lime-t)}
+.mode{font-size:10.5px;font-weight:700;color:var(--pu);background:var(--pu-t);padding:1px 7px;border-radius:99px;display:inline-block;margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:#F6F5FA;border:1px solid var(--line);border-radius:99px;padding:2px 9px 2px 2px;font-size:12px}
+.chip b{font-weight:700;font-variant-numeric:tabular-nums}
+.ib{border:1px solid var(--line);background:#fff;border-radius:8px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted)}
+.ib svg{width:15px;height:15px}
+.ib:hover{background:var(--pu-t);color:var(--pu)}
+.ib.del:hover{background:var(--pink-t);color:var(--pink)}
+.act{white-space:nowrap;text-align:right;width:76px}
+.foot td{background:#FBFAFE;font-size:13px}
+.foot .lab{color:var(--muted);text-align:right}
+.foot.net td{font-weight:800;font-size:14px;background:var(--lav)}
+.chk-ok{color:var(--ok);font-weight:700;font-size:12px}
+.chk-bad{color:var(--pink);font-weight:700;font-size:12px}
+.warn-t{color:var(--warn);font-weight:700;font-size:12px}
+.add-row td{padding:8px 12px}
+.linkbtn{background:none;border:0;color:var(--pu);font-weight:700;cursor:pointer;padding:4px 0;display:inline-flex;gap:6px;align-items:center}
+.linkbtn svg{width:15px;height:15px}
+
+/* summary matrix */
+.mx-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+.mx{min-width:100%;font-size:13px}
+.mx th{background:var(--pu);color:#fff;padding:10px 10px;font-size:12px;font-weight:700;text-align:center;position:sticky;top:0;white-space:nowrap}
+.mx th.it{text-align:left;min-width:220px;position:sticky;left:0;z-index:2}
+.mx th .hn{display:flex;flex-direction:column;align-items:center;gap:4px}
+.mx th em{font-style:normal;font-size:10px;background:var(--lime);color:var(--ink);border-radius:99px;padding:1px 6px}
+.mx td{padding:7px 10px;border-bottom:1px solid #F0EEF6;border-right:1px solid #F5F3FA;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mx td:first-child{text-align:left;position:sticky;left:0;background:#fff;white-space:normal;z-index:1}
+.mx tr.sec td{background:#DDE7F6;background:var(--pu-t);font-weight:800;color:var(--pu2)}
+.mx tr.sec td:first-child{background:var(--pu-t)}
+.mx tr.adj td{color:var(--pink)}
+.mx tr.tot td{background:var(--ink);color:#fff;font-weight:800}
+.mx tr.tot td:first-child{background:var(--ink)}
+.mx tr.paid td{background:var(--ok-t);color:var(--ok);font-weight:700}
+.mx tr.paid td:first-child{background:var(--ok-t)}
+.mx tr.bal td{font-weight:800}
+.mx tr.stat td{text-align:center;background:#FBFAFE}
+.mx tr.stat td:first-child{background:#FBFAFE}
+.mx td.tc{background:#FAF9FD;font-weight:700}
+.mx .z{color:#C9C5D6}
+
+/* receipts */
+.pz{border:2px dashed #CFC8EC;border-radius:14px;padding:22px;text-align:center;background:#FBFAFF;cursor:pointer;transition:.15s;outline:none}
+.pz:hover,.pz.drag,.pz:focus{border-color:var(--pu);background:var(--pu-t)}
+.pz b{display:block;font-size:15px;color:var(--pu)}
+.pz small{color:var(--muted)}
+.pz kbd{background:#fff;border:1px solid #D2CDE6;border-bottom-width:2px;border-radius:6px;padding:1px 6px;font-size:12px;font-family:inherit;font-weight:700}
+.pend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.pend .pi{position:relative;width:110px;height:130px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.pend .pi img{width:100%;height:100%;object-fit:cover}
+.pend .pi button{position:absolute;top:4px;right:4px;border:0;background:rgba(21,19,29,.75);color:#fff;border-radius:50%;width:22px;height:22px;cursor:pointer;line-height:1}
+.pend .pi span{position:absolute;left:0;right:0;bottom:0;background:rgba(21,19,29,.6);color:#fff;font-size:10px;padding:2px 5px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+.rc{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.rc .th{height:210px;background:#F3F2F8 center/cover no-repeat;cursor:zoom-in;position:relative}
+.rc .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.rc-b{display:flex;gap:10px;padding:10px 12px;align-items:center}
+.rc-b .tx{flex:1;min-width:0}
+.rc-t{font-weight:700;font-size:13px}
+.rc-n{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-q{width:58px;height:58px;border-radius:6px;border:1px solid var(--line);cursor:zoom-in;flex:none}
+.rc-a{display:flex;gap:6px;padding:0 12px 12px}
+.qr-card{display:flex;gap:16px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--lime-t)}
+.qr-card img{width:112px;height:112px;background:#fff;padding:6px;border-radius:8px}
+.qr-card p{margin:4px 0 8px;color:var(--muted);font-size:12.5px}
+
+/* people view */
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.pc{padding:16px}
+.pc-h{display:flex;gap:12px;align-items:center}
+.pc-h .nmx{font-weight:800;font-size:16px}
+.pc-h .sub{font-size:12px;color:var(--muted)}
+.pc-s{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 10px}
+.pc-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #F0EEF6;font-size:13px}
+.pc-row .t{flex:1;min-width:0}
+.pc-row .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-row .t small{color:var(--muted)}
+
+.empty{padding:60px 20px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--text);font-size:17px;margin-bottom:6px}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(21,19,29,.45);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;z-index:50;overflow:auto}
+.mbox{background:#fff;border-radius:18px;width:100%;max-width:620px;box-shadow:0 20px 60px rgba(20,10,60,.3);animation:pop .16s ease-out}
+.mbox.wide{max-width:780px}
+@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.mh{display:flex;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.mh h3{margin:0;font-size:17px;font-weight:800}
+.mh .x{margin-left:auto;border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1}
+.mb{padding:18px 20px;display:grid;gap:14px}
+.mf{display:flex;gap:8px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.qk{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qk button{border:1px solid #D9D5E8;background:#fff;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;cursor:pointer;color:var(--pu)}
+.qk button:hover{background:var(--pu-t)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pk{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #E1DDEE;border-radius:99px;padding:3px 12px 3px 3px;cursor:pointer;background:#fff;font-weight:600;font-size:13px;user-select:none}
+.pk.on{border-color:var(--pu);background:var(--pu-t);color:var(--pu2)}
+.pk .tick{display:none}
+.pk.on .tick{display:inline}
+.shares{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.shares .sr{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:5px 8px}
+.shares input{width:80px;min-height:32px;padding:5px 8px}
+.disc{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px}
+.fld .disc label{display:inline-flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:var(--text);cursor:pointer}
+.disc input[type=checkbox]{width:16px;height:16px;accent-color:var(--pu)}
+#mi-dothwrap{display:inline-flex;align-items:center;gap:4px;font-weight:700}
+#mi-dpct{width:74px;min-height:32px;padding:5px 8px}
+.dnet{font-size:12.5px;background:var(--lime-t);border-radius:8px;padding:5px 9px;margin-top:2px}
+.prev{background:var(--lav);border-radius:12px;padding:10px 12px;font-size:13px}
+.prev .chips{margin-top:6px}
+.hint{font-size:12px;color:var(--muted)}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.fld .sw label{text-transform:none;letter-spacing:0;font-size:13px;color:var(--text);font-weight:600}
+.sw label{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #E1DDEE;border-radius:10px;padding:7px 11px;cursor:pointer;font-weight:600;font-size:13px}
+.sw input{accent-color:var(--pu)}
+.sw label:has(input:checked){border-color:var(--pu);background:var(--pu-t);color:var(--pu2)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(10,8,20,.88);z-index:60;display:flex;align-items:center;justify-content:center;gap:24px;padding:30px;flex-wrap:wrap}
+.lb img.big{max-height:88vh;max-width:min(70vw,900px);border-radius:10px;background:#fff}
+.lb .side{background:#fff;border-radius:14px;padding:16px;text-align:center;max-width:240px}
+.lb .side img{width:200px;height:200px}
+.lb .side p{font-size:12px;color:var(--muted);margin:8px 0 12px;word-break:break-word}
+.lb .close{position:absolute;top:16px;right:22px;font-size:30px;color:#fff;background:none;border:0;cursor:pointer}
+
+/* toast & loader */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:600;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw}
+.toast.err{background:var(--pink)}
+.loader{position:fixed;inset:0;background:rgba(246,244,252,.55);z-index:70;display:flex;align-items:center;justify-content:center}
+.spin{width:42px;height:42px;border:4px solid var(--pu-t);border-top-color:var(--pu);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+
+/* ---------- login / splash ---------- */
+.gate{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:24px;color:#fff;
+  background:radial-gradient(1200px 800px at 28% 14%,#7766D0 0%,#6553C4 38%,#5544B5 70%,#4A3AA6 100%)}
+.gate-in{width:100%;max-width:330px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.gate .hann{width:112px;height:54px;margin-bottom:22px}
+.gate h2{margin:0;font-size:24px;font-weight:800;letter-spacing:-.01em}
+.gate .sub{margin:6px 0 30px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;line-height:1.45}
+.gate label{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;opacity:.92}
+.pw{position:relative;width:100%;max-width:210px}
+.pw input{width:100%;height:46px;border-radius:11px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);color:#fff;
+  text-align:center;font-size:18px;letter-spacing:.3em;padding:0 44px;outline:none;transition:.15s}
+.pw input::placeholder{color:rgba(255,255,255,.55)}
+.pw input:focus{border-color:var(--lime);background:rgba(255,255,255,.22);box-shadow:0 0 0 4px rgba(200,232,120,.22)}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:#fff;cursor:pointer;opacity:.85;padding:6px}
+.pw button svg{width:18px;height:18px}
+.gate .go{margin-top:14px;width:100%;max-width:210px;height:42px;border:0;border-radius:11px;background:var(--lime);color:var(--ink);font-weight:800;font-size:15px;cursor:pointer;transition:.15s}
+.gate .go:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.gate .go:disabled{opacity:.7;cursor:wait;transform:none}
+.gate .err{min-height:20px;margin-top:12px;font-size:13px;font-weight:600;color:#FFD3E5}
+.gate .foot{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:11px;opacity:.6}
+.shake{animation:shk .35s}
+@keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.ring{position:relative;width:118px;height:118px;margin-bottom:22px}
+.ring::before{content:'';position:absolute;inset:-7px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:var(--lime);animation:sp 1s linear infinite}
+.ring .av{width:118px;height:118px;font-size:34px;border:4px solid rgba(255,255,255,.9);box-shadow:0 12px 36px rgba(20,10,60,.35)}
+.gate .wel{font-size:13px;opacity:.85;letter-spacing:.04em}
+.gate .who{font-size:24px;font-weight:800;margin:4px 0 6px}
+.gate .role{margin-top:12px}
+.dots::after{content:'';animation:dt 1.2s steps(4) infinite}
+@keyframes dt{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+
+/* user chip in header */
+.me{display:flex;align-items:center;gap:10px;padding-left:14px;border-left:1px solid rgba(255,255,255,.3)}
+.me .t{line-height:1.25;text-align:right}
+.me .t b{display:block;font-size:13px}
+.rb{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:6px;background:var(--lime);color:var(--ink)}
+.rb.emp{background:rgba(255,255,255,.2);color:#fff}
+
+/* profile photo loading shimmer */
+.av:has(img):not(.ok){background:linear-gradient(100deg,#E9E6F5 30%,#F8F7FD 50%,#E9E6F5 70%);background-size:300% 100%;animation:shim 1.2s ease-in-out infinite}
+.av:has(img):not(.ok) b{visibility:hidden}
+.av img{opacity:0;transition:opacity .35s}
+.av.ok img{opacity:1}
+@keyframes shim{0%{background-position:100% 0}100%{background-position:0 0}}
+.lock{margin-top:12px;padding:9px 12px;border-radius:10px;background:#F1F0F6;color:var(--muted);font-size:12.5px;display:flex;gap:8px;align-items:center}
+.loader .ring{width:74px;height:74px;margin:0}
+.loader .ring::before{border-color:var(--pu-t);border-top-color:var(--pu)}
+.loader .ring .av{width:74px;height:74px;font-size:22px}
+
+
+/* ---------- confirm message box ---------- */
+.cf-ov{position:fixed;inset:0;z-index:88;background:rgba(21,19,29,.45);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(2px)}
+.cf-box{background:#fff;border-radius:20px;box-shadow:0 24px 70px rgba(20,10,60,.35);width:100%;max-width:380px;padding:28px 26px 22px;text-align:center;animation:pop .18s ease-out}
+.cf-ic{width:64px;height:64px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;animation:bump .35s ease-out}
+.cf-ic svg{width:30px;height:30px}
+.cf-ic.danger{background:var(--pink-t);color:var(--pink)}
+.cf-ic.warn{background:var(--warn-t);color:var(--warn)}
+.cf-ic.ok{background:var(--ok-t);color:var(--ok)}
+.cf-ic.info{background:var(--pu-t);color:var(--pu)}
+.cf-box h4{margin:14px 0 6px;font-size:18px;font-weight:800}
+.cf-msg{color:var(--muted);font-size:13.5px;line-height:1.5}
+.cf-msg b{color:var(--text)}
+.cf-opt{display:flex;gap:9px;align-items:center;justify-content:center;margin-top:14px;padding:9px 12px;border-radius:10px;background:var(--lav);font-size:13px;font-weight:600;cursor:pointer;text-align:left}
+.cf-opt input{width:16px;height:16px;accent-color:var(--pu);flex:none}
+.cf-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.cf-btns .btn{justify-content:center}
+.btn-red{background:var(--pink);color:#fff}.btn-red:hover{filter:brightness(.95)}
+.btn-green{background:var(--ok);color:#fff}.btn-green:hover{filter:brightness(.95)}
+
+/* ---------- process windows (loading / success / error) ---------- */
+.pw-ov{position:fixed;inset:0;z-index:85;background:rgba(21,19,29,.42);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(2px)}
+.pw-box{background:#fff;border-radius:20px;box-shadow:0 24px 70px rgba(20,10,60,.35);width:100%;max-width:340px;padding:30px 26px 24px;text-align:center;animation:pop .18s ease-out}
+.pw-box h4{margin:16px 0 4px;font-size:18px;font-weight:800}
+.pw-box p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.45}
+.pw-spin{width:64px;height:64px;margin:0 auto;border-radius:50%;border:6px solid var(--pu-t);border-top-color:var(--pu);animation:sp .8s linear infinite}
+.pw-bar{height:5px;border-radius:9px;background:var(--pu-t);overflow:hidden;margin-top:18px}
+.pw-bar i{display:block;height:100%;width:40%;background:var(--pu);border-radius:9px;animation:slide 1.1s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+.pw-ic{width:70px;height:70px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.pw-ic svg{width:36px;height:36px}
+.pw-ic.ok{background:var(--ok-t);color:var(--ok);animation:bump .4s ease-out}
+.pw-ic.bad{background:var(--pink-t);color:var(--pink);animation:bump .4s ease-out}
+.pw-ic.ok path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .45s .12s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes bump{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+.pw-box .btn{margin-top:20px;width:100%;justify-content:center}
+.pw-tm{height:4px;border-radius:9px;background:var(--ok-t);overflow:hidden;margin-top:18px}
+.pw-tm i{display:block;height:100%;background:var(--ok);animation:tm 1.2s linear forwards}
+@keyframes tm{from{width:100%}to{width:0}}
+
+@media (max-width:1100px){.main{grid-template-columns:1fr}.list{max-height:none;position:static}.kpis{grid-template-columns:repeat(2,1fr)}.d-stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.top{padding:14px 16px}.wrap{padding:14px 12px 40px}.g2,.g3{grid-template-columns:1fr}.vdiv{display:none}.top .hann{width:72px;height:34px}.lb img.big{max-width:92vw}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="logo"><i class="hann" role="img" aria-label="Hann Resorts"></i></div>
+  <div class="vdiv"></div>
+  <div class="ttl">
+    <h1>TFMRC SOA Portal</h1>
+    <p>Treasury and Financial Management Reporting and Compliance</p>
+  </div>
+  <div class="right">
+    <div class="asof">Data as of<b id="asof">—</b></div>
+    <a class="btn btn-lime btn-sm" href="https://harold-a-salazar.github.io/tfmrc-payment/" target="_blank" rel="noopener" style="text-decoration:none">💳 Pay Here</a>
+    <button class="btn-ghost" onclick="reload()">↻ Refresh</button>
+    <div class="me" id="me"></div>
+  </div>
+</header>
+<div class="strip"></div>
+
+<div class="wrap">
+  <section class="card filters">
+    <div class="fld"><label>Year</label><select id="f-year" onchange="setF('year',this.value)"></select></div>
+    <div class="fld"><label>Due Month</label><select id="f-month" onchange="setF('month',this.value)"></select></div>
+    <div class="fld"><label>CC Holder</label><select id="f-holder" onchange="setF('holder',this.value)"></select></div>
+    <div class="fld"><label>Status</label>
+      <select id="f-status" onchange="setF('status',this.value)">
+        <option value="all">All</option><option value="active">Open + Overdue</option><option>Open</option><option>Overdue</option><option>Settled</option><option>Draft</option>
+      </select></div>
+    <div class="fld"><label>Employee</label><select id="f-person" onchange="setF('person',this.value)"></select></div>
+    <div class="fld f-search"><label>Search</label><input type="search" id="f-q" placeholder="SOA, restaurant, item…" oninput="clearTimeout(window._qT);const v=this.value;window._qT=setTimeout(()=>setF('q',v),180)"></div>
+    <div class="fld"><label>View</label>
+      <div class="seg"><button id="vb-soa" class="on" onclick="setView('soa')">SOA</button><button id="vb-ppl" onclick="setView('ppl')">By Employee</button></div>
+    </div>
+    <button class="btn btn-pu" id="btn-new" onclick="openSoa()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>New SOA</button>
+  </section>
+
+  <section id="v-soa" class="main">
+    <div class="list" id="list"></div>
+    <div class="card detail" id="detail"></div>
+  </section>
+  <section id="v-ppl" hidden style="margin-top:16px"><div class="ppl" id="ppl"></div></section>
+</div>
+
+<!-- ============ SOA modal ============ -->
+<div class="modal" id="m-soa" hidden onclick="bg(event)">
+  <div class="mbox">
+    <div class="mh"><h3 id="ms-title">New SOA</h3><button class="x" onclick="closeM('m-soa')">×</button></div>
+    <div class="mb">
+      <div class="fld"><label>SOA Name</label><input type="text" id="ms-name" placeholder="e.g. Harold BPI – Dec 2026"></div>
+      <div class="g2">
+        <div class="fld"><label>CC Holder (who paid the bill)</label><select id="ms-holder" onchange="suggestSoaName()"></select></div>
+        <div class="fld"><label>Card / Bank (Optional)</label><input type="text" id="ms-card" list="dl-cards" placeholder="e.g. BPI Visa ••4417"><datalist id="dl-cards"></datalist></div>
+      </div>
+      <div class="g2">
+        <div class="fld"><label>Due Date (Cutoff)</label><input type="date" id="ms-due">
+          <div class="qk"><button type="button" onclick="setDue(15)">Next 15th</button><button type="button" onclick="setDue('eom')">End of the month</button></div>
+        </div>
+      </div>
+      <div class="fld"><label>Notes</label><textarea id="ms-notes" rows="2" placeholder="Optional"></textarea></div>
+    </div>
+    <div class="mf"><button class="btn btn-out" onclick="closeM('m-soa')">Cancel</button><button class="btn btn-pu" onclick="saveSoa()">Save SOA</button></div>
+  </div>
+</div>
+
+<!-- ============ Bill modal ============ -->
+<div class="modal" id="m-bill" hidden onclick="bg(event)">
+  <div class="mbox wide">
+    <div class="mh"><h3 id="mb-title">Add Bill</h3><button class="x" onclick="closeM('m-bill')">×</button></div>
+    <div class="mb">
+      <div class="g3">
+        <div class="fld"><label>Location</label><select id="mb-loc" onchange="locChange()"></select></div>
+        <div class="fld"><label>Consumption Date</label><input type="date" id="mb-date"></div>
+        <div class="fld"><label>Ref / Receipt No. (Optional)</label><input type="text" id="mb-ref" placeholder="e.g. OR 10354269"></div>
+      </div>
+      <div class="g2" id="mb-new" hidden>
+        <div class="fld"><label>New Location Name</label><input type="text" id="mb-newname" placeholder="e.g. Shakey's"></div>
+        <div class="fld"><label>Location Type</label><select id="mb-newtype"></select></div>
+      </div>
+      <div class="fld"><label>Description (Optional)</label><input type="text" id="mb-desc" placeholder="e.g. Team lunch, Foodpanda order from…"></div>
+      <div class="g2">
+        <div class="fld"><label>Receipt Total (for checking)</label><input type="number" id="mb-rt" step="0.01" placeholder="Amount due on receipt"><span class="hint">Optional — the portal checks that your items add up to this.</span></div>
+        <div class="fld"><label>Notes</label><input type="text" id="mb-notes" placeholder="Optional"></div>
+      </div>
+      <p class="hint" style="margin:-4px 0 0">Enter item amounts <b>net of discount</b> and <b>inclusive of fees / service / delivery charge</b>.</p>
+      <div class="fld" id="mb-rcpt"><label>Receipt image (optional)</label>
+        <div class="pz" tabindex="0" id="pz-bill" onclick="pickFiles('bill')"><b>📋 Paste receipt here (Ctrl+V)</b><small>Snip it, then press <kbd>Ctrl</kbd>+<kbd>V</kbd> — or drop / click to browse</small></div>
+        <div class="pend" id="pend-bill"></div>
+      </div>
+    </div>
+    <div class="mf"><button class="btn btn-out" onclick="closeM('m-bill')">Cancel</button><button class="btn btn-pu" onclick="saveBill()">Save Bill</button></div>
+  </div>
+</div>
+
+<!-- ============ Item modal ============ -->
+<div class="modal" id="m-item" hidden onclick="bg(event)">
+  <div class="mbox wide" style="max-width:880px">
+    <div class="mh"><h3 id="mi-title">Add Items</h3><button class="x" onclick="closeM('m-item')">×</button></div>
+    <div class="mb">
+      <div class="fld"><label>Type</label>
+        <div class="sw">
+          <label><input type="radio" name="mi-type" value="item" checked onchange="typeChange()">🍽 Item / Charge</label>
+          <label><input type="radio" name="mi-type" value="adj" onchange="typeChange()">➖ Discount / Adjustment (negative)</label>
+        </div>
+      </div>
+      <div class="fld"><label id="mi-namelbl">Item</label><input type="text" id="mi-name" placeholder="e.g. 2 Beef Pho, Agoda booking"></div>
+      <div class="g3">
+        <div class="fld"><label>Qty</label><input type="number" id="mi-qty" step="any" value="1" oninput="calcAmt()"></div>
+        <div class="fld"><label>Unit Price</label><input type="number" id="mi-price" step="0.01" placeholder="0.00" oninput="calcAmt()"></div>
+        <div class="fld"><label id="mi-amtlbl">Amount</label><input type="number" id="mi-amt" step="0.01" placeholder="0.00" oninput="renderPreview()"><span class="hint" id="mi-amthint">Inclusive of fees. Tick a discount below if it is not yet deducted.</span>
+          <div class="disc" id="mi-disc">
+            <label><input type="checkbox" id="mi-d30" onchange="discPick('30')"> Less 30% discount</label>
+            <label><input type="checkbox" id="mi-doth" onchange="discPick('oth')"> Others</label>
+            <span id="mi-dothwrap" hidden><input type="number" id="mi-dpct" min="0" max="100" step="any" placeholder="0" oninput="renderPreview()"> %</span>
+          </div>
+          <div class="dnet" id="mi-dnet" hidden></div>
+        </div>
+      </div>
+      <div class="fld"><label>Split Mode</label>
+        <div class="sw">
+          <label><input type="radio" name="mi-mode" value="Equal" checked onchange="modeChange()">Split equally</label>
+          <label><input type="radio" name="mi-mode" value="Each" onchange="modeChange()">Each gets this amount</label>
+          <label><input type="radio" name="mi-mode" value="Shares" onchange="modeChange()">By units / shares</label>
+        </div>
+        <span class="hint" id="mi-modehint"></span>
+      </div>
+      <div class="fld">
+        <div style="display:flex;align-items:center;gap:8px"><span class="lbl">Split with</span>
+          <div class="qk" style="margin:0"><button type="button" onclick="pickAll(true)">All</button><button type="button" onclick="pickAll(false)">None</button><button type="button" onclick="toggleGuestForm()">＋ Guest</button></div>
+        </div>
+        <div class="g3" id="mi-guest" hidden style="margin:6px 0">
+          <input type="text" id="mg-name" placeholder="Guest full name"><input type="text" id="mg-nick" placeholder="Nickname"><button class="btn btn-out btn-sm" onclick="addGuest()">Add guest</button>
+        </div>
+        <div class="pick" id="mi-pick"></div>
+      </div>
+      <div class="fld" id="mi-shares-wrap" hidden><label>Units / shares per person</label><div class="shares" id="mi-shares"></div></div>
+      <div class="prev" id="mi-prev"></div>
+      <div id="mi-qwrap" hidden>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span class="lbl">Items to save</span><span class="badge b-open" id="mi-qcount"></span><span class="hint">Not saved yet — click <b>Save all</b> when done.</span></div>
+        <div class="mx-wrap"><table class="tbl" id="mi-queue"></table></div>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn btn-out" onclick="closeM('m-item')">Cancel</button>
+      <button class="btn btn-pu" id="mi-save" onclick="saveItems()">Save</button>
+      <button class="btn btn-out" id="mi-add" onclick="queueItem()">＋ Add to list <small class="hint" style="font-weight:600">(Enter)</small></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Payment modal ============ -->
+<div class="modal" id="m-pay" hidden onclick="bg(event)">
+  <div class="mbox">
+    <div class="mh"><h3>Payment</h3><button class="x" onclick="closeM('m-pay')">×</button></div>
+    <div class="mb">
+      <div id="mp-who" style="display:flex;gap:12px;align-items:center"></div>
+      <div class="g2">
+        <div class="fld"><label>Amount Paid</label><input type="number" id="mp-amt" step="0.01">
+          <div class="qk"><button type="button" onclick="$('#mp-amt').value=(PAY.due/100).toFixed(2)">Full amount</button><button type="button" onclick="$('#mp-amt').value=''">Clear</button></div></div>
+        <div class="fld"><label>Date Paid</label><input type="date" id="mp-date"></div>
+      </div>
+      <div class="g2">
+        <div class="fld"><label>Method</label><select id="mp-method"></select></div>
+        <div class="fld"><label>Ref / Notes</label><input type="text" id="mp-notes" placeholder="e.g. GCash ref no."></div>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn btn-danger" onclick="savePay(true)">Mark Unpaid</button>
+      <button class="btn btn-out ml-auto" onclick="closeM('m-pay')">Cancel</button>
+      <button class="btn btn-pu" onclick="savePay(false)">Save Payment</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Receipt modal ============ -->
+<div class="modal" id="m-rc" hidden onclick="bg(event)">
+  <div class="mbox wide">
+    <div class="mh"><h3>Attach Receipts</h3><button class="x" onclick="closeM('m-rc')">×</button></div>
+    <div class="mb">
+      <div class="fld"><label>Attach to</label><select id="mr-bill"></select></div>
+      <div class="pz" tabindex="0" id="pz-receipt" onclick="pickFiles('receipt')"><b>📋 Paste receipt images here</b><small>Snip the receipt, then press <kbd>Ctrl</kbd>+<kbd>V</kbd> (paste several in a row) — or drop / click to browse</small></div>
+      <div class="pend" id="pend-receipt"></div>
+      <div class="fld"><label>…or link an image already in Google Drive</label>
+        <div style="display:flex;gap:8px"><input type="text" id="mr-link" placeholder="https://drive.google.com/file/d/…" style="flex:1"><button class="btn btn-out" onclick="linkRc()">Link</button></div>
+      </div>
+    </div>
+    <div class="mf"><button class="btn btn-out" onclick="closeM('m-rc')">Cancel</button><button class="btn btn-pu" onclick="uploadRc()">Upload</button></div>
+  </div>
+</div>
+
+<!-- ============ Confirm modal ============ -->
+<div class="cf-ov" id="m-cf" hidden>
+  <div class="cf-box" role="alertdialog" aria-modal="true" aria-labelledby="cf-title">
+    <div class="cf-ic" id="cf-ic"></div>
+    <h4 id="cf-title">Confirm</h4>
+    <div class="cf-msg" id="cf-msg"></div>
+    <label class="cf-opt" id="cf-optwrap" hidden><input type="checkbox" id="cf-opt"><span id="cf-optlbl"></span></label>
+    <div class="cf-btns"><button class="btn btn-out" id="cf-no">Cancel</button><button class="btn btn-pu" id="cf-yes">OK</button></div>
+  </div>
+</div>
+
+<div class="lb" id="lb" hidden onclick="if(event.target===this)this.hidden=true">
+  <button class="close" onclick="$('#lb').hidden=true">×</button>
+  <img class="big" id="lb-img" alt="">
+  <div class="side"><img id="lb-qr" alt="QR"><p id="lb-name"></p><a class="btn btn-pu btn-sm" id="lb-open" target="_blank">Open in Drive ↗</a></div>
+</div>
+
+<input type="file" id="filepick" accept="image/*" multiple hidden>
+<!-- ============ Login ============ -->
+<div class="gate" id="login" hidden>
+  <form class="gate-in" id="login-form" autocomplete="off">
+    <i class="hann" role="img" aria-label="Hann Resorts"></i>
+    <h2>TFMRC SOA Portal</h2>
+    <div class="sub">Treasury and Financial Management Reporting and Compliance</div>
+    <label for="lg-no">Employee No.</label>
+    <div class="pw" id="lg-box">
+      <input id="lg-no" type="password" inputmode="numeric" placeholder="•••••" autocomplete="off">
+      <button type="button" id="lg-eye" title="Show / hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    </div>
+    <button class="go" id="lg-go" type="submit">Log in</button>
+    <div class="err" id="lg-err"></div>
+  </form>
+  <div class="foot">Hann Resorts · TFMRC</div>
+</div>
+
+<!-- ============ Welcome / loading ============ -->
+<div class="gate" id="splash" hidden>
+  <div class="gate-in">
+    <div class="ring" id="sp-av"></div>
+    <div class="wel">Welcome back,</div>
+    <div class="who" id="sp-name"></div>
+    <div class="wel dots" id="sp-msg">Loading your SOA portal</div>
+    <div class="role" id="sp-role"></div>
+    <div id="sp-err" hidden style="margin-top:18px;max-width:420px">
+      <div class="err" id="sp-errmsg" style="text-align:center"></div>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:10px">
+        <button class="go" style="margin:0;max-width:140px" onclick="retryBoot()">Retry</button>
+        <button class="go" style="margin:0;max-width:140px;background:rgba(255,255,255,.2);color:#fff" onclick="showLogin('')">Back to login</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pw-ov" id="pwin" hidden onclick="if(event.target===this&&PW.closable)closePW()"><div class="pw-box" id="pwbox"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ===================== helpers ===================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const qa = s => encodeURIComponent(s).replace(/'/g, '%27');          // safe inside onclick='…'
+const toC = v => Math.round((Number(v) || 0) * 100);                     // pesos → centavos
+const num = c => { const a = (Math.abs(c) / 100).toLocaleString('en-PH', {minimumFractionDigits:2, maximumFractionDigits:2}); return c < 0 ? '(' + a + ')' : a; };
+const peso = c => (c < 0 ? '-' : '') + '₱' + (Math.abs(c) / 100).toLocaleString('en-PH', {minimumFractionDigits:2, maximumFractionDigits:2});
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const pd = s => { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+const TODAY = ymd(new Date());
+const daysTo = s => { const d = pd(s); return d ? Math.round((d - pd(TODAY)) / 864e5) : null; };
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtD = s => { const d = pd(s); return d ? MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() : ''; };
+const ICON = {
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>',
+  clip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>'
+};
+const PAY_URL = 'https://harold-a-salazar.github.io/tfmrc-payment/';
+const payBtn = (cls, label) => '<a class="btn btn-lime ' + (cls || '') + '" href="' + PAY_URL + '" target="_blank" rel="noopener">💳 ' + (label || 'Pay Here') + '</a>';
+const thumb = (id, w) => 'https://drive.google.com/thumbnail?id=' + id + '&sz=w' + (w || 600);
+const qr = (url, s) => 'https://api.qrserver.com/v1/create-qr-code/?size=' + s + 'x' + s + '&margin=4&data=' + encodeURIComponent(url);
+
+/* ===================== database layer (Firebase Firestore) =====================
+ * Replaces google.script.run. Every function the page used to call on the server
+ * (login, getAllData, saveSOA, …) now runs here and talks to Firestore directly.
+ * Receipt images still go to Google Drive through the small Apps Script helper (Bridge.gs).
+ * ============================================================================== */
+const CFG = window.TFMRC_CONFIG || {};
+let SESSION = null;   // { token, user }
+let AUTH = null;      // the logged-in person { name, nick, photoId, role, empNo }
+const COLLS = ['soas', 'bills', 'items', 'payments', 'attachments', 'people', 'settings'];
+const DB = { asOf: '' }; COLLS.forEach(c => DB[c] = {});
+let UNSUB = [], LIVE_T = null;
+
+function whenFB() {
+  if (window.FB) return Promise.resolve(window.FB);
+  if (window.FB_ERROR) return Promise.reject(new Error(window.FB_ERROR));
+  return new Promise((res, rej) => {
+    const t = setTimeout(() => rej(new Error('Could not load Firebase. Check your internet connection, then reload the page.')), 25000);
+    window.addEventListener('fb-ready', () => { clearTimeout(t); window.FB ? res(window.FB) : rej(new Error(window.FB_ERROR || 'Firebase did not start.')); }, { once: true });
+  });
+}
+function fbErr(e) {
+  const c = String((e && e.code) || '');
+  if (/permission-denied/.test(c)) return new Error('The database refused this request. Check the Firestore rules (setup guide, step 4).');
+  if (/unavailable/.test(c)) return new Error('Cannot reach the database right now. Check your internet connection.');
+  if (/resource-exhausted/.test(c)) return new Error('The free daily limit of the database has been reached. It resets at about 3–4 PM (Philippine time).');
+  return e instanceof Error ? e : new Error(String(e));
+}
+function withTimeout(p, ms, msg) { return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg)), ms))]); }
+
+/* ---------- time & ids (Philippine time, same formats as the old sheet) ---------- */
+function mnl() {
+  const d = new Date(Date.now() + 8 * 36e5);
+  return { y: d.getUTCFullYear(), mo: pad(d.getUTCMonth() + 1), d: pad(d.getUTCDate()), h: pad(d.getUTCHours()), mi: pad(d.getUTCMinutes()), s: pad(d.getUTCSeconds()) };
+}
+const nowStamp = () => { const t = mnl(); return t.y + '-' + t.mo + '-' + t.d + ' ' + t.h + ':' + t.mi + ':' + t.s; };
+const todayMnl = () => nowStamp().slice(0, 10);
+function newId(prefix) { const t = mnl(); return prefix + '-' + String(t.y).slice(2) + t.mo + t.d + t.h + t.mi + t.s + '-' + Math.random().toString(36).slice(2, 5).toUpperCase(); }
+function asOfNow() { const d = new Date(), h = d.getHours(); return MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() + ' ' + ((h % 12) || 12) + ':' + pad(d.getMinutes()) + ' ' + (h < 12 ? 'AM' : 'PM'); }
+function cutoffStamp() { const m = Number(CFG.monthsToLoad) || 0; if (!m) return ''; const d = new Date(); d.setMonth(d.getMonth() - m); return ymd(d) + ' 00:00:00'; }
+
+/* ---------- employee no. → scrambled key (the number itself is never stored) ---------- */
+const normNo = v => { const s = String(v == null ? '' : v).trim(); return /^\d+(\.0+)?$/.test(s) ? String(Number(s)) : s; };
+async function hashNo(no) {
+  if (!window.crypto || !crypto.subtle) throw new Error('Please open this page through its https:// link (GitHub Pages).');
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode((CFG.loginSalt || '') + '|' + no));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+/* ---------- live data: one listener per collection ---------- */
+function stopListening() { UNSUB.forEach(u => { try { u(); } catch (e) {} }); UNSUB = []; COLLS.forEach(c => DB[c] = {}); }
+function listen() {
+  if (UNSUB.length) return Promise.resolve();
+  const { db, collection, query, where, onSnapshot } = window.FB;
+  const cut = cutoffStamp();
+  return new Promise((res, rej) => {
+    let waiting = COLLS.length, settled = false;
+    COLLS.forEach(c => {
+      let q = collection(db, c);
+      if (cut && c !== 'people' && c !== 'settings') q = query(q, where(c === 'payments' ? 'updatedAt' : 'createdAt', '>=', cut));
+      let first = true;
+      UNSUB.push(onSnapshot(q, snap => {
+        snap.docChanges().forEach(ch => {
+          if (ch.type === 'removed') delete DB[c][ch.doc.id];
+          else DB[c][ch.doc.id] = Object.assign({}, ch.doc.data(), { id: ch.doc.id });
+        });
+        DB.asOf = asOfNow();
+        if (first) { first = false; if (--waiting === 0 && !settled) { settled = true; res(); } }
+        else liveUpdate();
+      }, err => {
+        if (!settled) { settled = true; stopListening(); rej(fbErr(err)); }
+        else toast('Live updates stopped: ' + fbErr(err).message, true);
+      }));
+    });
+  });
+}
+// Someone else saved something → redraw quietly (no Refresh button needed)
+function liveUpdate() {
+  clearTimeout(LIVE_T);
+  LIVE_T = setTimeout(() => {
+    if (!D || !AUTH || !SESSION) return;
+    try { refreshMe(); } catch (e) { stopListening(); AUTH = null; showLogin(errMsg(e).replace(/^.*?AUTH:\s*/, '')); return; }
+    try { setData(dataOut()); } catch (e) { console.error(e); }
+  }, 250);
+}
+// Picks up role / status changes made in admin.html
+function refreshMe() {
+  if (!AUTH) return;
+  const p = Object.values(DB.people).find(x => x.name === AUTH.name);
+  if (!p) return;
+  if (p.status && !/^active$/i.test(p.status)) throw new Error('AUTH: Your account is no longer active.');
+  AUTH.role = p.role || 'Employee';
+  if (p.nick) AUTH.nick = p.nick;
+  if (p.photoId) AUTH.photoId = p.photoId;
+}
+function dataOut() {
+  const m = DB.settings.mapping || {};
+  const people = Object.values(DB.people)
+    .filter(p => p.name && !p.hidden && String(p.name).toLowerCase() !== 'visitor')
+    .map(p => ({ name: p.name, status: p.status || 'Active', nick: p.nick || String(p.name).split(' ')[0], photoId: p.photoId || '', type: p.type || 'Employee', order: Number(p.order) || 0, admin: p.role === 'Admin' }))
+    .sort((a, b) => a.order - b.order);
+  const v = c => Object.values(DB[c]);
+  return {
+    people, locations: m.locations || [], locationTypes: m.types || [], methods: m.methods || [],
+    soas: v('soas'), bills: v('bills'), items: v('items'), payments: v('payments'), attachments: v('attachments'),
+    asOf: DB.asOf || asOfNow(), me: Object.assign({}, AUTH)
+  };
+}
+async function ensureAuth() {
+  if (AUTH) { refreshMe(); return AUTH; }
+  if (!SESSION || !SESSION.token) throw new Error('AUTH: Please log in.');
+  const { db, doc, getDoc } = await whenFB();
+  let snap; try { snap = await getDoc(doc(db, 'logins', SESSION.token)); } catch (e) { throw fbErr(e); }
+  if (!snap.exists()) throw new Error('AUTH: Your session has expired. Please log in again.');
+  const u = snap.data();
+  if (!/^active$/i.test(u.status || 'Active')) throw new Error('AUTH: Your account is no longer active.');
+  AUTH = { name: u.name, nick: u.nick || String(u.name).split(' ')[0], photoId: u.photoId || '', role: u.role || 'Employee', empNo: (SESSION.user && SESSION.user.empNo) || '' };
+  await listen(); refreshMe();
+  return AUTH;
+}
+
+/* ---------- writing ---------- */
+const NUMF = ['receiptTotal', 'discountValue', 'fees', 'qty', 'amount', 'amountPaid'];
+function clean(o) {
+  const r = {};
+  Object.keys(o).forEach(k => {
+    let v = o[k];
+    if (NUMF.includes(k)) v = (v === '' || v == null || isNaN(Number(v))) ? '' : Number(v);
+    else if (v == null) v = '';
+    else if (typeof v !== 'number' && typeof v !== 'boolean') v = String(v);
+    r[k] = v;
+  });
+  return r;
+}
+function up(ops, c, prefix, o) {                 // insert or update (merge) one record
+  o = clean(o);
+  const now = nowStamp(), exists = !!(o.id && DB[c][o.id]);
+  if (!exists) { o.id = o.id || newId(prefix); if (c !== 'payments') o.createdAt = now; if (o.seq == null) o.seq = Date.now(); }
+  if (c !== 'attachments') o.updatedAt = now;
+  ops.push({ t: 'set', c, id: o.id, data: o });
+  return o.id;
+}
+const del = (ops, c, id) => ops.push({ t: 'del', c, id });
+const log = (ops, action, details) => ops.push({ t: 'set', c: 'logs', data: { timestamp: nowStamp(), action, details: (AUTH ? '[' + AUTH.name + '] ' : '') + (details || '') } });
+async function commit(ops) {                     // all changes of one action are saved together (all or nothing)
+  const { db, doc, collection, writeBatch } = window.FB;
+  for (let i = 0; i < ops.length; i += 450) {
+    const b = writeBatch(db);
+    ops.slice(i, i + 450).forEach(o => {
+      const ref = o.c === 'logs' ? doc(collection(db, 'logs')) : doc(db, o.c, o.id);
+      if (o.t === 'del') b.delete(ref); else b.set(ref, o.data, { merge: true });
+    });
+    try { await withTimeout(b.commit(), 45000, 'Still waiting for the database. Check your internet connection — the change will be sent once you are back online.'); }
+    catch (e) { throw fbErr(e); }
+  }
+}
+const pickK = (o, keys) => { const r = {}; keys.forEach(k => { if (o && Object.prototype.hasOwnProperty.call(o, k)) r[k] = o[k]; }); return r; };
+const rowsOf = (c, f) => Object.values(DB[c]).filter(f);
+async function done(ops, extra) { await commit(ops); return Object.assign({ data: dataOut() }, extra || {}); }
+
+/* ---------- permission rules (same as before) ----------
+ * Admin = full access · View = read only
+ * Employee = can create SOAs they hold; can change bills/items/receipts/payments only in SOAs they hold;
+ *            can update their OWN payment in any SOA. */
+function canWrite() { if (AUTH.role === 'View') throw new Error('View-only access: you cannot make changes.'); }
+function soaOf(id) { const s = DB.soas[String(id)]; if (!s) throw new Error('SOA not found. Please refresh.'); return s; }
+function assertSoa(id) {
+  canWrite();
+  const s = soaOf(id);
+  if (AUTH.role !== 'Admin' && s.holder !== AUTH.name) throw new Error('Only the CC holder (' + s.holder + ') or an admin can change this SOA.');
+  return s;
+}
+function addLocation(ops, name, type) {
+  name = String(name || '').trim(); if (!name) return;
+  const locs = ((DB.settings.mapping || {}).locations || []).slice();
+  if (locs.some(l => String(l.name).toLowerCase() === name.toLowerCase())) return;
+  locs.push({ name, type: type || 'Others' });
+  ops.push({ t: 'set', c: 'settings', id: 'mapping', data: { locations: locs } });
+}
+function writePay(ops, o) {
+  const ex = rowsOf('payments', p => p.soaId === o.soaId && p.participant === o.participant);
+  if (o.clear || !(Number(o.amountPaid) > 0)) {
+    ex.forEach(p => del(ops, 'payments', p.id));
+    log(ops, 'Payment cleared', o.soaId + ' ' + o.participant);
+    return;
+  }
+  up(ops, 'payments', 'PAY', { id: ex.length ? ex[0].id : '', soaId: o.soaId, participant: o.participant, amountPaid: Number(o.amountPaid),
+    datePaid: o.datePaid || todayMnl(), method: o.method || '', notes: o.notes || '' });
+  log(ops, 'Payment', o.soaId + ' ' + o.participant + ' ' + o.amountPaid);
+}
+function driveId(v) {
+  const s = String(v || '');
+  const m = s.match(/\/d\/([-\w]{20,})/) || s.match(/[?&]id=([-\w]{20,})/) || s.match(/^([-\w]{25,})$/);
+  return m ? m[1] : '';
+}
+
+/* ---------- Google Drive helper (Apps Script Bridge.gs) ---------- */
+async function bridge(action, p) {
+  const url = String(CFG.bridgeUrl || '');
+  if (!/^https:\/\/script\.google\.com\//.test(url)) throw new Error('The Drive helper link (bridgeUrl) is not set in config.js yet.');
+  let res;
+  try { res = await fetch(url, { method: 'POST', body: JSON.stringify(Object.assign({ action, key: CFG.bridgeKey || '' }, p || {})) }); }
+  catch (e) { throw new Error('Could not reach the Drive helper. Check your internet connection, and that the Apps Script web app is deployed with "Who has access: Anyone".'); }
+  let j; try { j = await res.json(); } catch (e) { throw new Error('The Drive helper did not answer properly. Re-check its deployment (Execute as: Me · Who has access: Anyone).'); }
+  if (!j.ok) throw new Error(j.error || 'Drive helper error.');
+  return j.result;
+}
+function trashLater(fileIds, folderUrl) {
+  const ids = (fileIds || []).filter(Boolean);
+  if (!ids.length && !folderUrl) return;
+  bridge('trash', { fileIds: ids, folderUrl: folderUrl || '' }).catch(e => toast('Drive clean-up failed: ' + errMsg(e), true));
+}
+
+/* ---------- the "server" functions the page calls ---------- */
+const SOA_F = ['id', 'name', 'holder', 'card', 'stmtDate', 'dueDate', 'notes'];
+const BILL_F = ['id', 'soaId', 'billDate', 'location', 'description', 'refNo', 'receiptTotal', 'discountType', 'discountValue', 'fees', 'feeSplit', 'notes'];
+const ITEM_F = ['id', 'billId', 'soaId', 'item', 'qty', 'amount', 'splitMode', 'participants'];
+
+const API = {
+  async login(empNo) {
+    const no = normNo(empNo);
+    if (!no) throw new Error('Please enter your employee no.');
+    const { db, doc, getDoc } = await whenFB();
+    const token = await hashNo(no);
+    let snap; try { snap = await getDoc(doc(db, 'logins', token)); } catch (e) { throw fbErr(e); }
+    if (!snap.exists()) { await new Promise(r => setTimeout(r, 700)); throw new Error('Employee no. not found.'); }
+    const u = snap.data();
+    if (!/^active$/i.test(u.status || 'Active')) throw new Error('Your account is not active. Please contact the admin.');
+    stopListening();
+    AUTH = { name: u.name, nick: u.nick || String(u.name).split(' ')[0], photoId: u.photoId || '', role: u.role || 'Employee', empNo: no };
+    await listen(); refreshMe();
+    const ops = []; log(ops, 'Login', AUTH.name + ' (' + AUTH.role + ')'); commit(ops).catch(() => {});
+    return { token, user: Object.assign({}, AUTH), data: dataOut() };
+  },
+  async ssoLogin(pass) {                          // auto log-in from the TFMRC Portal (?sso=…)
+    const r = await bridge('sso', { pass });
+    return API.login(r.empNo);
+  },
+  async logout() { stopListening(); AUTH = null; return true; },
+  async getAllData() { await ensureAuth(); return dataOut(); },
+
+  async saveSOA(o) {
+    await ensureAuth(); canWrite();
+    if (o.id) assertSoa(o.id);
+    if (AUTH.role !== 'Admin') o.holder = AUTH.name;            // employees can only hold their own SOAs
+    if (!o.holder) throw new Error('CC holder is required.');
+    const ops = [], id = up(ops, 'soas', 'SOA', pickK(o, SOA_F));
+    log(ops, o.id ? 'Update SOA' : 'Add SOA', id + ' ' + (o.name || ''));
+    return done(ops, { id });
+  },
+  async deleteSOA(id, trash) {
+    await ensureAuth();
+    const s = assertSoa(id), ops = [];
+    ['items', 'bills', 'payments'].forEach(c => rowsOf(c, r => r.soaId === id).forEach(r => del(ops, c, r.id)));
+    const atts = rowsOf('attachments', a => a.soaId === id);
+    atts.forEach(a => del(ops, 'attachments', a.id));
+    del(ops, 'soas', id);
+    log(ops, 'Delete SOA', id + ' ' + (s.name || ''));
+    const r = await done(ops);
+    if (trash) trashLater(atts.filter(a => a.source !== 'Linked').map(a => a.fileId), s.folderUrl);
+    return r;
+  },
+
+  async saveBill(o) {
+    await ensureAuth();
+    if (o.id) { const ex = DB.bills[o.id]; if (!ex) throw new Error('Bill not found. Please refresh.'); o.soaId = ex.soaId; }
+    assertSoa(o.soaId);
+    const ops = [];
+    if (o.location) addLocation(ops, o.location, o.locationType);
+    const id = up(ops, 'bills', 'BIL', pickK(o, BILL_F));
+    log(ops, o.id ? 'Update bill' : 'Add bill', id + ' ' + (o.location || ''));
+    return done(ops, { id });
+  },
+  async deleteBill(id, trash) {
+    await ensureAuth();
+    const b = DB.bills[id]; if (!b) throw new Error('Bill not found. Please refresh.');
+    assertSoa(b.soaId);
+    const ops = [];
+    rowsOf('items', i => i.billId === id).forEach(i => del(ops, 'items', i.id));
+    const atts = rowsOf('attachments', a => a.billId === id);
+    atts.forEach(a => del(ops, 'attachments', a.id));
+    del(ops, 'bills', id);
+    log(ops, 'Delete bill', id);
+    const r = await done(ops);
+    if (trash) trashLater(atts.filter(a => a.source !== 'Linked').map(a => a.fileId));
+    return r;
+  },
+
+  async saveItem(o) {
+    await ensureAuth();
+    if (o.id) { const ex = DB.items[o.id]; if (!ex) throw new Error('Item not found. Please refresh.'); o.billId = ex.billId; }
+    const b = DB.bills[o.billId]; if (!b) throw new Error('Bill not found. Please refresh.');
+    o.soaId = b.soaId; assertSoa(o.soaId);
+    const ops = [], id = up(ops, 'items', 'ITM', pickK(o, ITEM_F));
+    log(ops, o.id ? 'Update item' : 'Add item', id + ' ' + (o.item || '') + ' ' + (o.amount || ''));
+    return done(ops, { id });
+  },
+  async saveItems(billId, items) {                // many new items for one bill, saved together
+    await ensureAuth();
+    const b = DB.bills[billId]; if (!b) throw new Error('Bill not found. Please refresh.');
+    assertSoa(b.soaId);
+    if (!items || !items.length) throw new Error('No items to save.');
+    const ops = [], base = newId('ITM'), seq = Date.now();
+    const ids = items.map((o, k) => up(ops, 'items', 'ITM', { id: base + String(k).padStart(3, '0'), seq: seq + k, billId: b.id, soaId: b.soaId,
+      item: o.item, qty: o.qty, amount: o.amount, splitMode: o.splitMode || 'Equal', participants: o.participants || '' }));
+    log(ops, 'Add items', b.id + ' (' + ids.length + ' items)');
+    return done(ops, { ids });
+  },
+  async deleteItem(id) {
+    await ensureAuth();
+    const it = DB.items[id]; if (!it) throw new Error('Item not found. Please refresh.');
+    assertSoa(it.soaId);
+    const ops = []; del(ops, 'items', id); log(ops, 'Delete item', id + ' ' + it.item);
+    return done(ops);
+  },
+
+  async savePayment(o) {
+    await ensureAuth(); canWrite();
+    const s = soaOf(o.soaId);
+    if (AUTH.role !== 'Admin' && s.holder !== AUTH.name && o.participant !== AUTH.name)
+      throw new Error('You can only update your own payment, or payments in SOAs where you are the CC holder.');
+    const ops = []; writePay(ops, o);
+    return done(ops);
+  },
+  async markAllPaid(soaId, entries, datePaid, method) {
+    await ensureAuth(); assertSoa(soaId);
+    const ops = [];
+    (entries || []).forEach(e => writePay(ops, { soaId, participant: e.participant, amountPaid: e.amount, datePaid, method, notes: 'Marked all paid' }));
+    return done(ops);
+  },
+
+  async addGuest(o) {
+    await ensureAuth(); canWrite();
+    const name = String(o.name || '').trim();
+    if (!name) throw new Error('Guest name is required.');
+    if (name.toLowerCase() === 'visitor' || Object.values(DB.people).some(p => String(p.name).toLowerCase() === name.toLowerCase()))
+      throw new Error(name + ' is already on the list.');
+    const guests = Object.values(DB.people).filter(p => p.type === 'Guest').length;
+    const ops = [{ t: 'set', c: 'people', id: 'G-' + Date.now().toString(36), data: { name, nick: o.nick || name.split(' ')[0], status: 'Active', photoId: '', type: 'Guest', role: '', order: 1000 + guests, hidden: false } }];
+    log(ops, 'Add guest', name);
+    return done(ops);
+  },
+
+  async uploadReceipts(p) {
+    await ensureAuth();
+    const s = assertSoa(p.soaId);
+    const r = await bridge('upload', { soaId: s.id, soaName: s.name || '', folderUrl: s.folderUrl || '', label: p.label, files: p.files });
+    const ops = [];
+    if (r.folderUrl && r.folderUrl !== s.folderUrl) up(ops, 'soas', 'SOA', { id: s.id, folderUrl: r.folderUrl });
+    const ids = (r.files || []).map(f => up(ops, 'attachments', 'ATT', { soaId: s.id, billId: p.billId || '', fileName: f.fileName, fileId: f.fileId, url: f.url, source: f.source || 'Upload' }));
+    log(ops, 'Upload receipts', s.id + ' (' + ids.length + ')');
+    return done(ops, { ids });
+  },
+  async linkReceipt(p) {
+    await ensureAuth();
+    const s = assertSoa(p.soaId);
+    const fid = driveId(p.url);
+    if (!fid) throw new Error('That does not look like a Google Drive file link.');
+    let name = 'Linked receipt', url = 'https://drive.google.com/file/d/' + fid + '/view';
+    try { const i = await bridge('info', { fileId: fid }); if (i && i.name) { name = i.name; url = i.url || url; } } catch (e) {}
+    const ops = [], id = up(ops, 'attachments', 'ATT', { soaId: s.id, billId: p.billId || '', fileName: name, fileId: fid, url, source: 'Linked' });
+    log(ops, 'Link receipt', s.id + ' ' + fid);
+    return done(ops, { id });
+  },
+  async deleteAttachment(id, trash) {
+    await ensureAuth();
+    const a = DB.attachments[id]; if (!a) throw new Error('Receipt not found. Please refresh.');
+    assertSoa(a.soaId);
+    const ops = []; del(ops, 'attachments', id); log(ops, 'Delete receipt', id);
+    const r = await done(ops);
+    if (trash && a.source !== 'Linked') trashLater([a.fileId]);
+    return r;
+  }
+};
+
+function call(fn, ...args) {
+  if (!API[fn]) return Promise.reject(new Error('Unknown action: ' + fn));
+  return whenFB().then(() => API[fn](...args)).catch(e => { throw fbErr(e); });
+}
+const errMsg = e => String((e && e.message) || e || '').replace(/^(Error|Exception):\s*/, '');
+async function run(fn, args, msg) {
+  loading(true, fn);
+  try {
+    const r = await call(fn, ...(args || []));
+    if (r && r.data) setData(r.data); else if (r && r.people) setData(r);
+    loading(false);
+    if (msg) successWin(/successfully|saved|refreshed/i.test(msg) ? msg : msg + ' successfully.');
+    return r;
+  } catch (e) {
+    const m = errMsg(e);
+    loading(false);
+    if (/AUTH:/.test(m)) { closePW(); showLogin(m.replace(/^.*?AUTH:\s*/, '')); }
+    else errorWin(m);
+    throw e;
+  }
+}
+const LOAD_MSG = {
+  getAllData: ['Refreshing', 'Getting the latest data…'],
+  saveSOA: ['Saving SOA', 'Updating the SOA details…'], deleteSOA: ['Deleting SOA', 'Removing its bills, items, payments and receipts…'],
+  saveBill: ['Saving bill', 'Saving the bill…'], deleteBill: ['Deleting bill', 'Removing the bill and its items…'],
+  saveItem: ['Saving item', 'Updating the split…'], saveItems: ['Saving items', 'Saving all items…'], deleteItem: ['Deleting item', 'Updating the split…'],
+  savePayment: ['Saving payment', 'Updating the paid / unpaid status…'], markAllPaid: ['Marking all paid', 'Recording payments…'],
+  uploadReceipts: ['Uploading receipts', 'Saving the images to Google Drive…'], linkReceipt: ['Linking receipt', 'Checking the Drive file…'],
+  deleteAttachment: ['Removing receipt', 'Please wait…'], addGuest: ['Adding guest', 'Please wait…']
+};
+const PW = { closable: false, timer: null };
+const IC_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const IC_BAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg>';
+function showPW(html, closable) { clearTimeout(PW.timer); PW.closable = closable; $('#pwbox').innerHTML = html; $('#pwin').hidden = false; }
+function closePW() { clearTimeout(PW.timer); $('#pwin').hidden = true; }
+function loading(on, fn) {
+  if (!on) { if (!PW.closable) closePW(); return; }
+  const m = LOAD_MSG[fn] || ['Please wait', 'Working on it…'];
+  showPW('<div class="pw-spin"></div><h4>' + esc(m[0]) + '…</h4><p>' + esc(m[1]) + '</p><div class="pw-bar"><i></i></div>', false);
+}
+function successWin(msg) {
+  showPW('<div class="pw-ic ok">' + IC_OK + '</div><h4>Success!</h4><p>' + esc(msg) + '</p><div class="pw-tm"><i></i></div>', true);
+  PW.timer = setTimeout(closePW, 1200);
+}
+function errorWin(msg) {
+  showPW('<div class="pw-ic bad">' + IC_BAD + '</div><h4>Something went wrong</h4><p>' + esc(msg) + '</p><button class="btn btn-pu" onclick="closePW()">OK</button>', true);
+}
+let tT;
+function toast(m, err) { const t = $('#toast'); t.textContent = m; t.className = 'toast' + (err ? ' err' : ''); t.hidden = false; clearTimeout(tT); tT = setTimeout(() => t.hidden = true, err ? 6000 : 2600); }
+
+/* ===================== state ===================== */
+let D = null, P = {}, IDX = {}, CALC = {};
+const UI = { view: 'soa', sel: null, tab: 'sum', f: { year: 'all', month: 'all', holder: 'all', status: 'all', person: 'all', q: '' }, pend: { bill: [], receipt: [] } };
+
+function reload() { run('getAllData', [true], 'Data refreshed.').catch(() => {}); }
+
+function setData(d) {
+  D = d; P = {}; CALC = {};
+  d.people.forEach(p => P[p.name] = p);
+  IDX = { bills: {}, items: {}, pay: {}, att: {} };
+  d.bills.forEach(b => (IDX.bills[b.soaId] = IDX.bills[b.soaId] || []).push(b));
+  Object.values(IDX.bills).forEach(a => a.sort((x, y) => String(x.billDate).localeCompare(String(y.billDate)) || String(x.createdAt).localeCompare(String(y.createdAt)) || (Number(x.seq) || 0) - (Number(y.seq) || 0)));
+  d.items.forEach(i => (IDX.items[i.billId] = IDX.items[i.billId] || []).push(i));
+  Object.values(IDX.items).forEach(a => a.sort((x, y) => String(x.createdAt).localeCompare(String(y.createdAt)) || (Number(x.seq) || 0) - (Number(y.seq) || 0)));
+  d.payments.forEach(p => IDX.pay[p.soaId + '|' + p.participant] = p);
+  d.attachments.forEach(a => (IDX.att[a.soaId] = IDX.att[a.soaId] || []).push(a));
+  if (UI.sel && !d.soas.some(s => s.id === UI.sel)) UI.sel = null;
+  $('#asof').textContent = d.asOf;
+  ME = d.me; SESSION.user = d.me; saveSession(); saveSnap(d);
+  renderMe();
+  render();
+}
+
+const person = n => P[n] || (ME && n === ME.name ? { name: n, nick: ME.nick, photoId: ME.photoId, type: 'Employee', order: 0, status: 'Active' } : null) || { name: n, nick: String(n).split(' ')[0], type: 'Guest', order: 9999, status: 'Active' };
+const nick = n => person(n).nick || String(n).split(' ')[0];
+const ord = n => (P[n] ? P[n].order : 9999);
+const sortNames = arr => arr.slice().sort((a, b) => ord(a) - ord(b) || a.localeCompare(b));
+const activePeople = () => D.people.filter(p => /^active$/i.test(p.status)).sort((a, b) => a.order - b.order);
+const initials = s => String(s).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+function av(n, cls) {
+  const p = person(n);
+  return '<span class="av ' + (cls || '') + '" title="' + esc(p.name) + '"><b>' + esc(initials(p.nick || p.name)) + '</b>' +
+    (p.photoId ? '<img src="' + thumb(p.photoId, 200) + '" referrerpolicy="no-referrer" onload="this.parentNode.classList.add(\'ok\')" onerror="this.remove()">' : '') + '</span>';
+}
+/* ===================== access ===================== */
+let ME = null;
+const isAdmin = () => ME && ME.role === 'Admin';
+const isView = () => !ME || ME.role === 'View';
+const canEditSoa = s => !!s && !isView() && (isAdmin() || s.holder === ME.name);
+const canPay = (s, n) => !!s && !isView() && (isAdmin() || s.holder === ME.name || n === ME.name);
+const roleBadge = r => r === 'Admin' ? '<span class="rb">ADMIN</span>' : r === 'View' ? '<span class="rb">VIEW ONLY</span>' : '<span class="rb emp">EMPLOYEE</span>';
+function renderMe() {
+  $('#me').innerHTML = av(ME.name, 'sm') + '<div class="t"><b>' + esc(ME.nick) + '</b>' + roleBadge(ME.role) + '</div><button class="btn-ghost" onclick="doLogout()">Log out</button>';
+  $('#btn-new').hidden = isView();
+}
+const locOf = name => D.locations.find(l => l.name === name) || { name: name, type: '' };
+
+/* ===================== split math ===================== */
+function allocate(total, weights) {            // largest-remainder: shares always add back to the exact total
+  const n = weights.length, out = new Array(n).fill(0);
+  const sum = weights.reduce((a, b) => a + b, 0);
+  if (!n || sum <= 0 || !total) return out;
+  const sign = total < 0 ? -1 : 1, T = Math.abs(total);
+  const raw = weights.map(w => T * w / sum), fl = raw.map(r => Math.floor(r + 1e-9));
+  let rem = T - fl.reduce((a, b) => a + b, 0);
+  const order = raw.map((r, i) => [r - fl[i], i]).sort((a, b) => b[0] - a[0]);
+  for (let k = 0; k < rem; k++) fl[order[k % n][1]]++;
+  return fl.map(x => x * sign);
+}
+function parseParts(s) {
+  return String(s || '').split(';').map(x => x.trim()).filter(Boolean).map(x => {
+    const i = x.lastIndexOf('='); return i > 0 ? { name: x.slice(0, i).trim(), w: Number(x.slice(i + 1)) || 0 } : { name: x, w: 1 };
+  }).filter(p => p.name);
+}
+function itemShares(it) {
+  const parts = parseParts(it.participants), amt = toC(it.amount), sh = {};
+  if (!parts.length) return sh;
+  let arr;
+  if (it.splitMode === 'Each') arr = parts.map(() => amt);
+  else if (it.splitMode === 'Shares') arr = allocate(amt, parts.map(p => Math.max(p.w, 0)));
+  else arr = allocate(amt, parts.map(() => 1));
+  parts.forEach((p, i) => sh[p.name] = (sh[p.name] || 0) + arr[i]);
+  return sh;
+}
+function calcBill(b) {
+  const items = IDX.items[b.id] || [], per = {}, shares = {};
+  let unassigned = 0;
+  const P0 = () => ({ sub: 0, disc: 0, fee: 0, total: 0 });
+  items.forEach(it => {
+    const sh = itemShares(it); shares[it.id] = sh;
+    if (!Object.keys(sh).length) unassigned += toC(it.amount);
+    Object.entries(sh).forEach(([n, v]) => { (per[n] = per[n] || P0()).sub += v; });
+  });
+  const names = sortNames(Object.keys(per));
+  const gross = names.reduce((a, n) => a + per[n].sub, 0);
+  const dv = Number(b.discountValue) || 0;
+  let disc = 0;
+  if (b.discountType === '%') disc = Math.round(gross * dv / 100);
+  else if (b.discountType === '₱') disc = toC(dv);
+  if (disc) { const a = allocate(disc, names.map(n => Math.max(per[n].sub, 0))); names.forEach((n, i) => per[n].disc = a[i]); }
+  const fees = toC(b.fees);
+  if (fees) {
+    const w = b.feeSplit === 'Proportional' ? names.map(n => Math.max(per[n].sub, 0)) : names.map(() => 1);
+    const a = allocate(fees, w); names.forEach((n, i) => per[n].fee = a[i]);
+  }
+  names.forEach(n => per[n].total = per[n].sub - per[n].disc + per[n].fee);
+  const net = gross - disc + fees;
+  const receipt = (b.receiptTotal === '' || b.receiptTotal == null) ? null : toC(b.receiptTotal);
+  return { bill: b, items, shares, per, names, gross, disc, fees, net, unassigned, receipt, diff: receipt == null ? null : net - receipt };
+}
+function calc(soaId) {
+  if (CALC[soaId]) return CALC[soaId];
+  const s = D.soas.find(x => x.id === soaId);
+  const bills = (IDX.bills[soaId] || []).map(calcBill), per = {};
+  bills.forEach(cb => Object.entries(cb.per).forEach(([n, v]) => {
+    const p = per[n] = per[n] || { sub: 0, disc: 0, fee: 0, total: 0 };
+    ['sub', 'disc', 'fee', 'total'].forEach(k => p[k] += v[k]);
+  }));
+  let total = 0, others = 0, coll = 0, out = 0, unpaid = 0;
+  Object.entries(per).forEach(([n, p]) => {
+    const pay = IDX.pay[soaId + '|' + n];
+    p.pay = pay || null; p.paid = pay ? toC(pay.amountPaid) : 0; p.bal = p.total - p.paid;
+    p.holder = s && n === s.holder;
+    p.status = p.holder ? 'Holder' : p.total <= 0 ? 'Paid' : p.paid >= p.total ? 'Paid' : p.paid > 0 ? 'Partial' : 'Unpaid';
+    total += p.total;
+    if (!p.holder) { others += p.total; coll += Math.min(Math.max(p.paid, 0), Math.max(p.total, 0)); out += Math.max(p.bal, 0); if (p.status === 'Unpaid' || p.status === 'Partial') unpaid++; }
+  });
+  const names = sortNames(Object.keys(per));
+  let status = 'Open';
+  if (!bills.length || !names.length) status = 'Draft';
+  else if (out <= 0) status = 'Settled';
+  else if (s && s.dueDate && daysTo(s.dueDate) < 0) status = 'Overdue';
+  return CALC[soaId] = { s, bills, per, names, total, others, coll, out, unpaid, status, unassigned: bills.reduce((a, b) => a + b.unassigned, 0) };
+}
+const badge = st => '<span class="badge b-' + st.toLowerCase() + '">' + (st === 'Holder' ? '💳 Card holder' : st) + '</span>';
+function dueChip(due, st) {
+  if (!due || st === 'Settled' || st === 'Draft') return '';
+  const d = daysTo(due);
+  if (d < 0) return '<span class="badge b-overdue">Overdue ' + (-d) + 'd</span>';
+  if (d === 0) return '<span class="badge b-soon">Due today</span>';
+  if (d <= 7) return '<span class="badge b-soon">Due in ' + d + 'd</span>';
+  return '<span class="badge b-muted">in ' + d + ' days</span>';
+}
+
+/* ===================== filters ===================== */
+const keyDate = s => s.dueDate || s.stmtDate || String(s.createdAt || '').slice(0, 10);
+function setF(k, v) { UI.f[k] = v; render(); }
+function setView(v) { UI.view = v; $('#vb-soa').classList.toggle('on', v === 'soa'); $('#vb-ppl').classList.toggle('on', v === 'ppl'); render(); }
+function opts(sel, list, val) {
+  const el = $(sel); el.innerHTML = list.map(o => '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>').join('');
+  el.value = list.some(o => String(o[0]) === String(val)) ? val : list[0][0];
+}
+function renderFilters() {
+  const years = [...new Set(D.soas.map(s => (keyDate(s) || '').slice(0, 4)).filter(Boolean))].sort().reverse();
+  opts('#f-year', [['all', 'All years']].concat(years.map(y => [y, y])), UI.f.year); UI.f.year = $('#f-year').value;
+  opts('#f-month', [['all', 'All months']].concat(MON.map((m, i) => [pad(i + 1), m])), UI.f.month);
+  const holders = sortNames([...new Set(D.soas.map(s => s.holder).filter(Boolean))]);
+  opts('#f-holder', [['all', 'All holders']].concat(holders.map(h => [h, nick(h)])), UI.f.holder); UI.f.holder = $('#f-holder').value;
+  const ppl = sortNames([...new Set(activePeople().map(p => p.name).concat(D.items.flatMap(i => parseParts(i.participants).map(p => p.name))))]);
+  opts('#f-person', [['all', 'Everyone']].concat(ppl.map(n => [n, person(n).name])), UI.f.person); UI.f.person = $('#f-person').value;
+  $('#f-status').value = UI.f.status;
+}
+function filtered() {
+  const f = UI.f, q = f.q.trim().toLowerCase();
+  return D.soas.filter(s => {
+    const kd = keyDate(s) || '', c = calc(s.id);
+    if (f.year !== 'all' && kd.slice(0, 4) !== f.year) return false;
+    if (f.month !== 'all' && kd.slice(5, 7) !== f.month) return false;
+    if (f.holder !== 'all' && s.holder !== f.holder) return false;
+    if (f.status === 'active' && !(c.status === 'Open' || c.status === 'Overdue')) return false;
+    if (!['all', 'active'].includes(f.status) && c.status !== f.status) return false;
+    if (f.person !== 'all' && !c.per[f.person] && s.holder !== f.person) return false;
+    if (q) {
+      const hay = [s.name, s.holder, nick(s.holder), s.card, s.notes].concat((IDX.bills[s.id] || []).flatMap(b => [b.location, b.description, b.refNo].concat((IDX.items[b.id] || []).map(i => i.item)))).join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }).sort((a, b) => {   // newest due date (= statement date) first, then date created
+    const k = s => String(s.dueDate || s.stmtDate || String(s.createdAt || '').slice(0, 10));
+    return k(b).localeCompare(k(a)) || String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+  });
+}
+
+/* ===================== render ===================== */
+function render() {
+  if (!D) return;
+  renderFilters();
+  const list = filtered();
+  $('#v-soa').hidden = UI.view !== 'soa'; $('#v-ppl').hidden = UI.view !== 'ppl';
+  if (UI.view === 'soa') {
+    if (!UI.sel && list.length && window.innerWidth > 1100) UI.sel = list[0].id;
+    renderList(list); renderDetail();
+  } else renderPeople(list);
+}
+function renderList(list) {
+  if (!list.length) { $('#list').innerHTML = '<div class="card empty"><b>No SOA found</b>Try other filters or create a new SOA.</div>'; return; }
+  $('#list').innerHTML = list.map(s => {
+    const c = calc(s.id), pct = c.others > 0 ? Math.min(100, Math.round(c.coll / c.others * 100)) : (c.status === 'Settled' ? 100 : 0);
+    let mine = '';
+    const fp = UI.f.person;
+    if (fp !== 'all' && c.per[fp]) {
+      const p = c.per[fp];
+      mine = '<div class="mine"><span>' + esc(nick(fp)) + '’s share <b>' + peso(p.total) + '</b></span>' + badge(p.status) + '</div>';
+    }
+    return '<div class="card soa-card ' + (s.id === UI.sel ? 'sel' : '') + '" onclick="selectSoa(\'' + s.id + '\')">' +
+      '<div class="r1"><span class="nm">' + esc(s.name || 'Untitled SOA') + '</span>' + badge(c.status) + '</div>' +
+      '<div class="r2">' + av(s.holder, 'sm') + '<span><b style="color:var(--text)">' + esc(nick(s.holder)) + '</b>' + (s.card ? ' · ' + esc(s.card) : '') + '</span></div>' +
+      '<div class="r3"><span>Due <b style="font-size:13px">' + (fmtD(s.dueDate) || '—') + '</b> ' + dueChip(s.dueDate, c.status) + '</span><b>' + peso(c.total) + '</b></div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="r4"><span>Collected ' + peso(c.coll) + ' (' + pct + '%)</span><span>' + (c.unpaid ? c.unpaid + ' unpaid' : (c.status === 'Draft' ? 'No items yet' : 'All paid ✓')) + '</span></div>' +
+      mine + '</div>';
+  }).join('');
+}
+function selectSoa(id) { if (id !== UI.sel) UI.tab = 'sum'; UI.sel = id; render(); if (window.innerWidth <= 1100) $('#detail').scrollIntoView({ behavior: 'smooth' }); }
+function setTab(t) { UI.tab = t; renderDetail(); }
+
+function renderDetail() {
+  const el = $('#detail'), s = D.soas.find(x => x.id === UI.sel);
+  if (!s) { el.innerHTML = '<div class="empty"><b>Select an SOA</b>Pick one from the list, or click <b style="display:inline;font-size:inherit">New SOA</b> to start.</div>'; return; }
+  const c = calc(s.id), atts = IDX.att[s.id] || [];
+  const pct = c.others > 0 ? Math.min(100, Math.round(c.coll / c.others * 100)) : 0;
+  const holderShare = c.per[s.holder] ? c.per[s.holder].total : 0;
+  const ED = canEditSoa(s);
+  const emptyBills = c.bills.filter(cb => !cb.items.length).length;   // bill added but no item yet → red count
+  el.innerHTML =
+    '<div class="d-head"><div>' +
+      '<div class="d-title">' + esc(s.name || 'Untitled SOA') + ' ' + badge(c.status) + '</div>' +
+      '<div class="d-meta">' + av(s.holder, 'lg') + '<div><b>' + esc(person(s.holder).name || '—') + '</b><div class="hint">💳 Card holder' + (s.card ? ' · ' + esc(s.card) : '') + '</div></div></div>' +
+      '<div class="d-meta2">Due date (cutoff): <b>' + (fmtD(s.dueDate) || '—') + '</b> ' + dueChip(s.dueDate, c.status) + '</div>' +
+      (s.notes ? '<div class="d-meta2">📝 ' + esc(s.notes) + '</div>' : '') +
+    '</div><div class="d-actions">' + (ED ?
+      '<button class="btn btn-pu btn-sm" onclick="openBill()">' + ICON.plus + 'Add Bill</button>' +
+      '<button class="btn btn-out btn-sm" onclick="openRc()">' + ICON.clip + 'Receipts</button>' +
+      (c.unpaid ? '<button class="btn btn-lime btn-sm" onclick="allPaid()">' + ICON.check + 'Mark all paid</button>' : '') +
+      '<button class="ib" title="Edit SOA" onclick="openSoa(\'' + s.id + '\')">' + ICON.edit + '</button>' +
+      '<button class="ib del" title="Delete SOA" onclick="delSoa(\'' + s.id + '\')">' + ICON.del + '</button>' : '') +
+    '</div></div>' +
+    (!ED ? '<div class="lock">🔒 ' + (isView() ? 'View-only access.' : 'Only <b>' + esc(nick(s.holder)) + '</b> (CC holder) or an admin can edit this SOA.' + (c.per[ME.name] ? ' You can still update your own payment in the Split Summary tab.' : '')) + '</div>' : '') +
+    '<div class="d-stats">' +
+      '<div class="st"><div class="k">Total Bill</div><div class="v">' + peso(c.total) + '</div></div>' +
+      '<div class="st"><div class="k">Holder’s Own Share</div><div class="v">' + peso(holderShare) + '</div></div>' +
+      '<div class="st g"><div class="k">Collected</div><div class="v">' + peso(c.coll) + '</div><div class="bar"><i style="width:' + pct + '%;background:var(--ok)"></i></div></div>' +
+      '<div class="st p"><div class="k">Outstanding</div><div class="v">' + peso(c.out) + '</div><div class="hint">' + c.unpaid + ' employee(s) unpaid</div></div>' +
+    '</div>' +
+    (c.per[ME.name] && !c.per[ME.name].holder && c.per[ME.name].bal > 0
+      ? '<div class="mine" style="margin-top:12px;padding:10px 12px"><span>Your share: <b>' + peso(c.per[ME.name].total) + '</b> · Balance <b style="color:var(--pink)">' + peso(c.per[ME.name].bal) + '</b> → pay ' + esc(nick(s.holder)) + '</span>' + payBtn('btn-sm') + '</div>' : '') +
+    (c.unassigned ? '<div class="mine" style="background:var(--warn-t);margin-top:12px">⚠ ' + peso(c.unassigned) + ' in items has no one assigned yet — it is not counted in anyone’s share.</div>' : '') +
+    '<div class="tabs">' +
+      '<button class="' + (UI.tab === 'sum' ? 'on' : '') + '" onclick="setTab(\'sum\')">Split Summary &amp; Payments</button>' +
+      '<button class="' + (UI.tab === 'bills' ? 'on' : '') + '" onclick="setTab(\'bills\')">Bills &amp; Items<span class="cnt' + (emptyBills ? ' red" title="' + emptyBills + ' bill(s) with no items yet' : '') + '">' + c.bills.length + '</span></button>' +
+      '<button class="' + (UI.tab === 'rc' ? 'on' : '') + '" onclick="setTab(\'rc\')">Receipts<span class="cnt">' + atts.length + '</span></button>' +
+    '</div>' +
+    '<div>' + (UI.tab === 'bills' ? billsHTML(s, c) : UI.tab === 'sum' ? summaryHTML(s, c) : receiptsHTML(s)) + '</div>';
+}
+
+function billsHTML(s, c) {
+  const ED = canEditSoa(s);
+  if (!c.bills.length) return '<div class="empty"><b>No bills yet</b>' + (ED ? 'Add the first bill (restaurant, Foodpanda, grocery…) and its items.<br><br><button class="btn btn-pu" onclick="openBill()">' + ICON.plus + 'Add Bill</button>' : 'The CC holder has not added any bills yet.') + '</div>';
+  const attBy = {}; (IDX.att[s.id] || []).forEach(a => attBy[a.billId] = (attBy[a.billId] || 0) + 1);
+  return c.bills.map(cb => {
+    const b = cb.bill, loc = locOf(b.location);
+    const rows = cb.items.map(it => {
+      const sh = cb.shares[it.id] || {}, names = sortNames(Object.keys(sh));
+      const tot = names.length ? names.reduce((a, n) => a + sh[n], 0) : toC(it.amount);
+      const ml = it.splitMode === 'Each' ? 'Each pays' : it.splitMode === 'Shares' ? 'By units' : '';
+      return '<tr><td><div class="iname">' + esc(it.item) + '</div>' + (ml ? '<span class="mode">' + ml + '</span>' : '') + '</td>' +
+        '<td class="c">' + esc(it.qty || '') + '</td>' +
+        '<td class="n' + (toC(it.amount) < 0 ? ' neg' : '') + '">' + num(toC(it.amount)) + (it.splitMode === 'Each' && names.length > 1 ? ' <small class="hint">×' + names.length + '</small>' : '') + '</td>' +
+        '<td><div class="chips">' + (names.length ? shareChips(sh) : '<span class="warn-t">⚠ Not assigned</span>') + '</div></td>' +
+        '<td class="n b">' + num(tot) + '</td>' +
+        '<td class="act">' + (ED ? '<button class="ib" title="Edit" onclick="openItem(\'' + b.id + '\',\'' + it.id + '\')">' + ICON.edit + '</button> <button class="ib del" title="Delete" onclick="delItem(\'' + it.id + '\')">' + ICON.del + '</button>' : '') + '</td></tr>';
+    }).join('');
+    const discLbl = b.discountType === '%' ? 'Discount (' + (Number(b.discountValue) || 0) + '%)' : 'Discount';
+    let chk = '';
+    if (cb.diff != null) chk = cb.diff === 0 ? '<span class="chk-ok">✓ matches receipt</span>' : '<span class="chk-bad">⚠ ' + peso(cb.diff) + ' vs receipt ' + peso(cb.receipt) + '</span>';
+    return '<div class="bill"><div class="bill-h">' +
+      '<span class="loc">' + esc(b.location || 'Bill') + '</span>' + (loc.type ? '<span class="ty">' + esc(loc.type) + '</span>' : '') +
+      '<span class="meta">' + [fmtD(b.billDate), b.description, b.refNo].filter(Boolean).map(esc).join(' · ') + '</span>' +
+      '<span class="tot">' + peso(cb.net) + '</span>' +
+      (ED ? '<button class="ib" title="Receipts" onclick="openRc(\'' + b.id + '\')">' + ICON.clip + '</button>' : '') + (attBy[b.id] ? '<small>📎' + attBy[b.id] + '</small>' : '') +
+      (ED ? '<button class="ib" title="Edit bill" onclick="openBill(\'' + b.id + '\')">' + ICON.edit + '</button>' +
+      '<button class="ib del" title="Delete bill" onclick="delBill(\'' + b.id + '\')">' + ICON.del + '</button>' : '') +
+      '</div><table class="tbl"><thead><tr><th>Item</th><th class="c">Qty</th><th class="n">Amount</th><th>Split</th><th class="n">Total</th><th></th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="6" class="hint">No items yet.</td></tr>') +
+      (ED ? '<tr class="add-row"><td colspan="6"><button class="linkbtn" onclick="openItem(\'' + b.id + '\')">' + ICON.plus + 'Add item</button></td></tr>' : '') +
+      ((cb.disc || cb.fees) ? '<tr class="foot"><td colspan="4" class="lab">Subtotal</td><td class="n">' + num(cb.gross) + '</td><td></td></tr>' : '') +
+      (cb.disc ? '<tr class="foot"><td colspan="4" class="lab">' + discLbl + '</td><td class="n" style="color:var(--pink)">' + num(-cb.disc) + '</td><td></td></tr>' : '') +
+      (cb.fees ? '<tr class="foot"><td colspan="4" class="lab">Fees / Service charge (' + esc(b.feeSplit || 'Equal') + ')</td><td class="n">' + num(cb.fees) + '</td><td></td></tr>' : '') +
+      '<tr class="foot net"><td colspan="4" class="lab" style="color:var(--text)">Total ' + chk + '</td><td class="n">' + num(cb.net) + '</td><td></td></tr>' +
+      '</tbody></table></div>';
+  }).join('');
+}
+
+function summaryHTML(s, c) {
+  const names = c.names;
+  if (!names.length) return '<div class="empty"><b>Nothing to split yet</b>Add items and assign employees.</div>';
+  const cols = names.length;
+  const cell = v => v ? '<td>' + num(v) + '</td>' : '<td class="z">–</td>';
+  let h = '<div class="mx-wrap"><table class="mx"><thead><tr><th class="it">Item</th>' +
+    names.map(n => '<th><div class="hn">' + av(n, 'sm') + '<span>' + esc(nick(n)) + '</span>' + (n === s.holder ? '<em>💳 Holder</em>' : '') + '</div></th>').join('') +
+    '<th>Total</th></tr></thead><tbody>';
+  c.bills.forEach(cb => {
+    h += '<tr class="sec"><td>' + esc(cb.bill.location || 'Bill') + (cb.bill.billDate ? ' · ' + fmtD(cb.bill.billDate) : '') + '</td>' + '<td></td>'.repeat(cols) + '<td>' + num(cb.net) + '</td></tr>';
+    cb.items.forEach(it => {
+      const sh = cb.shares[it.id] || {}, t = Object.values(sh).reduce((a, v) => a + v, 0);
+      h += '<tr' + (toC(it.amount) < 0 ? ' class="adj"' : '') + '><td>' + esc(it.item) + '</td>' + names.map(n => cell(sh[n] || 0)).join('') + '<td class="tc">' + num(t) + '</td></tr>';
+    });
+    if (cb.disc) h += '<tr class="adj"><td>Discount' + (cb.bill.discountType === '%' ? ' (' + cb.bill.discountValue + '%)' : '') + '</td>' + names.map(n => cell(cb.per[n] ? -cb.per[n].disc : 0)).join('') + '<td class="tc">' + num(-cb.disc) + '</td></tr>';
+    if (cb.fees) h += '<tr><td>Fees / Service charge</td>' + names.map(n => cell(cb.per[n] ? cb.per[n].fee : 0)).join('') + '<td class="tc">' + num(cb.fees) + '</td></tr>';
+  });
+  h += '<tr class="tot"><td>Total</td>' + names.map(n => '<td>' + num(c.per[n].total) + '</td>').join('') + '<td>' + num(c.total) + '</td></tr>';
+  h += '<tr class="paid"><td>Paid</td>' + names.map(n => '<td>' + (c.per[n].holder ? '—' : num(c.per[n].paid)) + '</td>').join('') + '<td>' + num(c.coll) + '</td></tr>';
+  h += '<tr class="bal"><td>Balance</td>' + names.map(n => '<td style="color:' + (c.per[n].holder || c.per[n].bal <= 0 ? 'var(--ok)' : 'var(--pink)') + '">' + (c.per[n].holder ? '—' : num(Math.max(c.per[n].bal, 0))) + '</td>').join('') + '<td style="color:var(--pink)">' + num(c.out) + '</td></tr>';
+  h += '<tr class="stat"><td>Status' + (isView() ? '' : ' <span class="hint">(click to update)</span>') + '</td>' + names.map(n => {
+    const p = c.per[n];
+    if (p.holder) return '<td>' + badge('Holder') + '</td>';
+    const tip = p.pay ? (fmtD(p.pay.datePaid) + (p.pay.method ? ' · ' + p.pay.method : '')) : 'Click to record payment';
+    if (!canPay(s, n)) return '<td>' + badge(p.status) + (p.pay && p.pay.datePaid ? '<div class="hint" style="margin-top:3px">' + fmtD(p.pay.datePaid).replace(/, \d{4}$/, '') + '</div>' : '') + '</td>';
+    return '<td><button class="badge b-' + p.status.toLowerCase() + '" title="' + esc(tip) + '" onclick="openPay(\'' + s.id + '\',decodeURIComponent(\'' + qa(n) + '\'))">' + p.status + '</button>' +
+      (p.pay && p.pay.datePaid ? '<div class="hint" style="margin-top:3px">' + fmtD(p.pay.datePaid).replace(/, \d{4}$/, '') + '</div>' : '') + '</td>';
+  }).join('') + '<td></td></tr>';
+  h += '</tbody></table></div>';
+  return h;
+}
+
+function billLabel(billId) {
+  if (!billId) return 'Whole SOA';
+  const b = D.bills.find(x => x.id === billId);
+  return b ? (b.location || 'Bill') + (b.billDate ? ' · ' + fmtD(b.billDate) : '') : 'Bill';
+}
+function receiptsHTML(s) {
+  const atts = IDX.att[s.id] || [], ED = canEditSoa(s);
+  let h = '<div class="g2" style="align-items:stretch">' +
+    (ED ? '<div class="pz" tabindex="0" onclick="openRc()"><b>📋 Add receipts</b><small>Tip: while this SOA is open, just snip the receipt and press <kbd>Ctrl</kbd>+<kbd>V</kbd> anywhere.</small></div>'
+        : '<div class="lock" style="margin:0">🔒 Only the CC holder or an admin can attach receipts here.</div>') +
+    (s.folderUrl
+      ? '<div class="qr-card"><img src="' + qr(s.folderUrl, 220) + '" alt="QR"><div><b>All receipts for this SOA</b><p>Scan to open the Google Drive folder on your phone.</p><a class="btn btn-out btn-sm" href="' + esc(s.folderUrl) + '" target="_blank">Open folder ↗</a></div></div>'
+      : '<div class="qr-card"><div><b>No Drive folder yet</b><p>A folder (with its own QR code) is created when you upload the first receipt.</p></div></div>') +
+    '</div>';
+  if (!atts.length) return h + '<div class="empty"><b>No receipts attached</b>Receipts are saved as images in Google Drive.</div>';
+  h += '<div class="gal">' + atts.map(a =>
+    '<div class="rc"><div class="th av-like" onclick="lightbox(\'' + a.id + '\')"><img src="' + thumb(a.fileId, 600) + '" referrerpolicy="no-referrer" loading="lazy" alt="" onload="this.parentNode.classList.add(\'ok\')"></div>' +
+    '<div class="rc-b"><div class="tx"><div class="rc-t">' + esc(billLabel(a.billId)) + '</div><div class="rc-n" title="' + esc(a.fileName) + '">' + esc(a.fileName) + '</div><div class="hint">' + esc(a.source || '') + ' · ' + esc(String(a.createdAt).slice(0, 10)) + '</div></div>' +
+    '<img class="rc-q" src="' + qr(a.url, 150) + '" alt="QR" onclick="lightbox(\'' + a.id + '\')"></div>' +
+    '<div class="rc-a"><a class="btn btn-out btn-sm" href="' + esc(a.url) + '" target="_blank">Open ↗</a>' + (ED ? '<button class="btn btn-danger btn-sm ml-auto" onclick="delAtt(\'' + a.id + '\')">' + ICON.del + 'Remove</button>' : '') + '</div></div>'
+  ).join('') + '</div>';
+  return h;
+}
+function lightbox(id) {
+  const a = D.attachments.find(x => x.id === id); if (!a) return;
+  $('#lb-img').src = thumb(a.fileId, 1600); $('#lb-qr').src = qr(a.url, 220);
+  $('#lb-name').textContent = billLabel(a.billId) + ' — ' + a.fileName; $('#lb-open').href = a.url; $('#lb').hidden = false;
+}
+
+/* ---------- By employee view ---------- */
+function renderPeople(list) {
+  const rows = {}, coll = {};
+  list.forEach(s => {
+    const c = calc(s.id);
+    Object.entries(c.per).forEach(([n, p]) => {
+      if (p.holder) return;
+      (rows[n] = rows[n] || []).push({ s, p, c });
+      coll[s.holder] = (coll[s.holder] || 0) + Math.max(p.bal, 0);
+    });
+  });
+  const names = sortNames([...new Set(Object.keys(rows).concat(Object.keys(coll)).concat(UI.f.person !== 'all' ? [UI.f.person] : []))])
+    .filter(n => UI.f.person === 'all' || n === UI.f.person);
+  if (!names.length) { $('#ppl').innerHTML = '<div class="card empty" style="grid-column:1/-1"><b>No shares yet</b>Add SOAs and items to see each employee’s balance.</div>'; return; }
+  $('#ppl').innerHTML = names.map(n => {
+    const r = (rows[n] || []).sort((a, b) => (a.p.status === 'Paid') - (b.p.status === 'Paid') || String(a.s.dueDate).localeCompare(String(b.s.dueDate)));
+    const owe = r.reduce((a, x) => a + Math.max(x.p.bal, 0), 0);
+    return '<div class="card pc"><div class="pc-h">' + av(n, 'xl') + '<div><div class="nmx">' + esc(person(n).name) + '</div><div class="sub">' + esc(nick(n)) + (ME && n === ME.name ? ' · #' + esc(ME.empNo) + ' (you)' : '') + (person(n).type === 'Guest' ? ' · Guest' : '') + '</div></div></div>' +
+      (ME && n === ME.name && owe > 0 ? '<div style="margin-top:12px">' + payBtn('btn-sm', 'Pay Here') + '</div>' : '') +
+      '<div class="pc-s"><div class="st p"><div class="k">Owes</div><div class="v">' + peso(owe) + '</div></div><div class="st g"><div class="k">To collect (as holder)</div><div class="v">' + peso(coll[n] || 0) + '</div></div></div>' +
+      (r.length ? r.map(x =>
+        '<div class="pc-row"><div class="t"><b>' + esc(x.s.name) + '</b><small>💳 ' + esc(nick(x.s.holder)) + ' · Due ' + (fmtD(x.s.dueDate) || '—') + '</small></div>' +
+        '<b style="font-variant-numeric:tabular-nums">' + peso(x.p.total) + '</b>' +
+        (canPay(x.s, n) ? '<button class="badge b-' + x.p.status.toLowerCase() + '" onclick="openPay(\'' + x.s.id + '\',decodeURIComponent(\'' + qa(n) + '\'))">' + x.p.status + '</button>' : badge(x.p.status)) +
+        '<button class="ib" title="Open SOA" onclick="setView(\'soa\');selectSoa(\'' + x.s.id + '\')">↗</button></div>'
+      ).join('') : '<div class="hint">No shares in the shown SOAs.</div>') +
+      '</div>';
+  }).join('');
+}
+
+/* ===================== modals ===================== */
+function openM(id) { $('#' + id).hidden = false; }
+function closeM(id) {
+  if (id === 'm-item' && IM && IM.queue.length) {
+    confirmBox('Discard unsaved items?', 'You have <b>' + IM.queue.length + ' item(s)</b> in the list that are not saved yet.', 'Discard', '', false, 'warn')
+      .then(r => { if (r.ok) { IM.queue = []; closeM('m-item'); } });
+    return;
+  }
+  if (id === 'm-item' && IM) IM.queue = [];
+  $('#' + id).hidden = true; if (id === 'm-bill') clearPend('bill'); if (id === 'm-rc') clearPend('receipt'); }
+function bg(e) { /* clicking outside a pop-up does nothing — close only with × or Cancel */ }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#pwin').hidden) { if (PW.closable) closePW(); return; } if (e.key === 'Escape') { if (!$('#lb').hidden) { $('#lb').hidden = true; return; } } });   // Esc no longer closes add/edit pop-ups
+const isOpen = id => !$('#' + id).hidden;
+
+const CF_IC = {
+  danger: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 8v5M12 16.5h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>'
+};
+// Styled confirm message box (replaces the browser's plain confirm pop-up)
+function confirmBox(title, msg, okLabel, optLabel, optDefault, kind) {
+  kind = kind || (/delete|remove|discard/i.test(okLabel || '') ? 'danger' : /paid/i.test(okLabel || '') ? 'ok' : /log out/i.test(okLabel || '') ? 'info' : 'warn');
+  return new Promise(res => {
+    $('#cf-ic').className = 'cf-ic ' + kind; $('#cf-ic').innerHTML = CF_IC[kind];
+    $('#cf-title').textContent = title; $('#cf-msg').innerHTML = msg;
+    const yes = $('#cf-yes'); yes.textContent = okLabel || 'OK';
+    yes.className = 'btn ' + (kind === 'danger' || kind === 'warn' ? 'btn-red' : kind === 'ok' ? 'btn-green' : 'btn-pu');
+    $('#cf-optwrap').hidden = !optLabel; $('#cf-opt').checked = !!optDefault; $('#cf-optlbl').textContent = optLabel || '';
+    $('#m-cf').hidden = false; setTimeout(() => yes.focus(), 30);
+    const done = v => { $('#m-cf').hidden = true; document.removeEventListener('keydown', key, true); res(v); };
+    const key = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done({ ok: false }); } };
+    document.addEventListener('keydown', key, true);
+    yes.onclick = () => done({ ok: true, opt: $('#cf-opt').checked });
+    $('#cf-no').onclick = () => done({ ok: false });
+  });
+}
+
+/* ---------- SOA ---------- */
+let SOA_EDIT = null;
+function openSoa(id) {
+  if (isView()) return toast('View-only access.', true);
+  const s = id ? D.soas.find(x => x.id === id) : null; SOA_EDIT = s ? s.id : null;
+  $('#ms-title').textContent = s ? 'Edit SOA' : 'New SOA';
+  const emps = activePeople().filter(p => p.type === 'Employee');
+  if (s && s.holder && !emps.some(p => p.name === s.holder)) emps.push(person(s.holder));
+  $('#ms-holder').innerHTML = '<option value="">— Select card holder —</option>' + emps.map(p => '<option value="' + esc(p.name) + '">' + esc(p.name) + ' (' + esc(p.nick) + ')</option>').join('');
+  $('#dl-cards').innerHTML = [...new Set(D.soas.map(x => x.card).filter(Boolean))].map(c => '<option value="' + esc(c) + '">').join('');
+  $('#ms-name').value = s ? s.name : ''; $('#ms-holder').value = s ? s.holder : (isAdmin() ? '' : ME.name);
+  $('#ms-holder').disabled = !isAdmin();
+  $('#ms-card').value = s ? s.card : ''; 
+  $('#ms-due').value = s ? s.dueDate : ''; $('#ms-notes').value = s ? s.notes : '';
+  $('#ms-name').dataset.auto = s ? '' : '1';
+  openM('m-soa'); setTimeout(() => $('#ms-name').focus(), 50);
+}
+function suggestSoaName() {
+  const h = $('#ms-holder').value; if (!h || !$('#ms-name').dataset.auto) return;
+  const d = pd($('#ms-due').value) || new Date();
+  $('#ms-name').value = nick(h) + ' – ' + MON[d.getMonth()] + ' ' + d.getFullYear();
+}
+function setDue(day) {
+  const t = new Date(); let d;
+  if (day === 'eom') d = new Date(t.getFullYear(), t.getMonth() + 1, 0);
+  else { d = new Date(t.getFullYear(), t.getMonth(), day); if (d < pd(TODAY)) d = new Date(t.getFullYear(), t.getMonth() + 1, day); }
+  $('#ms-due').value = ymd(d); suggestSoaName();
+}
+async function saveSoa() {
+  const o = { id: SOA_EDIT || '', name: $('#ms-name').value.trim(), holder: $('#ms-holder').value, card: $('#ms-card').value.trim(),
+    dueDate: $('#ms-due').value, notes: $('#ms-notes').value.trim() };
+  if (!o.holder) return toast('Please select the CC holder.', true);
+  if (!o.dueDate) return toast('Please set the due date (cutoff).', true);
+  o.stmtDate = o.dueDate;   // statement date = due date (cutoff)
+  if (!o.name) { const d = pd(o.dueDate); o.name = nick(o.holder) + ' – ' + MON[d.getMonth()] + ' ' + d.getFullYear(); }
+  const r = await run('saveSOA', [o], SOA_EDIT ? 'SOA updated' : 'SOA created');
+  closeM('m-soa'); UI.sel = r.id; if (!SOA_EDIT) UI.tab = 'bills'; render();
+}
+async function delSoa(id) {
+  const s = D.soas.find(x => x.id === id);
+  const r = await confirmBox('Delete SOA?', 'This deletes <b>' + esc(s.name) + '</b> with all its bills, items, payments and receipt links. This cannot be undone.', 'Delete', 'Also move the receipt images in Drive to trash', true);
+  if (!r.ok) return;
+  await run('deleteSOA', [id, r.opt], 'SOA deleted'); UI.sel = null; render();
+}
+
+/* ---------- Bill ---------- */
+let BILL_EDIT = null;
+function openBill(id) {
+  const b = id ? D.bills.find(x => x.id === id) : null; BILL_EDIT = b ? b.id : null;
+  $('#mb-title').textContent = b ? 'Edit Bill' : 'Add Bill';
+  const locs = D.locations.slice(); if (b && b.location && !locs.some(l => l.name === b.location)) locs.push({ name: b.location, type: '' });
+  $('#mb-loc').innerHTML = '<option value="">— Select location —</option>' + locs.map(l => '<option value="' + esc(l.name) + '">' + esc(l.name) + (l.type ? ' · ' + esc(l.type) : '') + '</option>').join('') + '<option value="__new">＋ Add new location…</option>';
+  $('#mb-newtype').innerHTML = (D.locationTypes.length ? D.locationTypes : ['Restaurant', 'Delivery App', 'Grocery', 'Online Booking', 'Others']).map(t => '<option>' + esc(t) + '</option>').join('');
+  $('#mb-loc').value = b ? b.location : ''; $('#mb-new').hidden = true; $('#mb-newname').value = '';
+  $('#mb-date').value = b ? b.billDate : TODAY; $('#mb-ref').value = b ? b.refNo : ''; $('#mb-desc').value = b ? b.description : '';
+  $('#mb-rt').value = b && b.receiptTotal !== '' ? b.receiptTotal : '';
+  $('#mb-notes').value = b ? b.notes : '';
+  clearPend('bill'); $('#mb-rcpt').hidden = false;
+  openM('m-bill');
+}
+function locChange() { $('#mb-new').hidden = $('#mb-loc').value !== '__new'; if (!$('#mb-new').hidden) $('#mb-newname').focus(); }
+async function saveBill() {
+  let loc = $('#mb-loc').value, locType = '';
+  if (loc === '__new') { loc = $('#mb-newname').value.trim(); locType = $('#mb-newtype').value; }
+  if (!loc) return toast('Please choose a location.', true);
+  const o = { id: BILL_EDIT || '', soaId: UI.sel, location: loc, locationType: locType, billDate: $('#mb-date').value, refNo: $('#mb-ref').value.trim(),
+    description: $('#mb-desc').value.trim(), discountType: 'None', discountValue: '',
+    receiptTotal: $('#mb-rt').value, fees: '', feeSplit: '', notes: $('#mb-notes').value.trim() };
+  const pend = UI.pend.bill.slice();
+  const r = await run('saveBill', [o], BILL_EDIT ? 'Bill updated' : 'Bill added');
+  closeM('m-bill'); UI.tab = 'bills';
+  if (pend.length) await doUpload(UI.sel, r.id, pend);
+  if (!BILL_EDIT) openItem(r.id);
+}
+async function delBill(id) {
+  const b = D.bills.find(x => x.id === id);
+  const r = await confirmBox('Delete bill?', 'Delete <b>' + esc(b.location) + '</b> and all of its items?', 'Delete', 'Also move its receipt images in Drive to trash', true);
+  if (r.ok) await run('deleteBill', [id, r.opt], 'Bill deleted');
+}
+
+/* ---------- Item (batch entry: add many to a list, then one save) ---------- */
+let IM = null;
+function openItem(billId, itemId) {
+  const it = itemId ? D.items.find(x => x.id === itemId) : null;
+  const b = D.bills.find(x => x.id === billId);
+  IM = { editId: it ? it.id : '', billId, soaId: b ? b.soaId : UI.sel, sel: {}, queue: [], qEdit: -1 };
+  if (it) parseParts(it.participants).forEach(p => IM.sel[p.name] = p.w || 1);
+  $('#mi-title').textContent = (it ? 'Edit Item' : 'Add Items') + (b ? ' — ' + b.location : '');
+  $('#mi-add').hidden = !!it; $('#mi-guest').hidden = true;
+  fillForm(it ? { item: it.item, qty: it.qty, amount: it.amount, splitMode: it.splitMode } : null);
+  renderQueue(); openM('m-item'); setTimeout(() => $('#mi-name').focus(), 50);
+}
+function fillForm(it) {
+  const amt = it && it.amount !== '' ? Number(it.amount) : null;
+  const neg = amt != null && amt < 0;
+  document.querySelectorAll('input[name=mi-type]').forEach(r => r.checked = r.value === (neg ? 'adj' : 'item'));
+  $('#mi-name').value = it ? it.item : '';
+  $('#mi-qty').value = it && it.qty ? it.qty : 1;
+  $('#mi-amt').value = amt != null ? Math.abs(amt) : '';
+  const q = Number($('#mi-qty').value) || 1;
+  $('#mi-price').value = amt != null ? +(Math.abs(amt) / q).toFixed(2) : '';
+  const mode = it && it.splitMode ? it.splitMode : 'Equal';
+  document.querySelectorAll('input[name=mi-mode]').forEach(r => r.checked = r.value === mode);
+  clearDisc();
+  typeChange(true); modeChange();
+}
+const imMode = () => document.querySelector('input[name=mi-mode]:checked').value;
+const imAdj = () => document.querySelector('input[name=mi-type]:checked').value === 'adj';
+// Item discount: "Less 30%" or "Others" (custom %). The item is saved at the net amount.
+function discPct() {
+  if (imAdj()) return 0;
+  if ($('#mi-d30').checked) return 30;
+  if ($('#mi-doth').checked) { const p = Number($('#mi-dpct').value); return isNaN(p) ? 0 : Math.min(Math.max(p, 0), 100); }
+  return 0;
+}
+function discPick(k) {
+  if (k === '30' && $('#mi-d30').checked) $('#mi-doth').checked = false;
+  if (k === 'oth' && $('#mi-doth').checked) $('#mi-d30').checked = false;
+  $('#mi-dothwrap').hidden = !$('#mi-doth').checked;
+  if (!$('#mi-dothwrap').hidden) $('#mi-dpct').focus();
+  renderPreview();
+}
+function clearDisc() { $('#mi-d30').checked = false; $('#mi-doth').checked = false; $('#mi-dpct').value = ''; $('#mi-dothwrap').hidden = true; }
+function grossAmt() { const v = $('#mi-amt').value; return (v === '' || isNaN(Number(v))) ? '' : Math.abs(Number(v)); }
+function signedAmt() {
+  const g = grossAmt(); if (g === '') return '';
+  const pct = discPct();
+  const n = pct ? Math.round(g * 100 * (1 - pct / 100)) / 100 : g;
+  return imAdj() ? -n : n;
+}
+function renderDiscNet() {
+  const g = grossAmt(), pct = discPct(), box = $('#mi-dnet');
+  box.hidden = !(pct && g !== '');
+  if (!box.hidden) box.innerHTML = '₱' + num(toC(g)) + ' less ' + pct + '% (' + peso(-(toC(g) - toC(signedAmt()))) + ') = <b>Net ' + peso(toC(signedAmt())) + '</b> — saved as the item amount';
+}
+function typeChange(silent) {
+  const adj = imAdj();
+  $('#mi-namelbl').textContent = adj ? 'Discount / Adjustment' : 'Item';
+  $('#mi-name').placeholder = adj ? 'e.g. Discount, Promo, Overpayment refund' : 'e.g. 2 Beef Pho, Agoda booking';
+  $('#mi-amtlbl').textContent = adj ? 'Amount to deduct' : 'Amount';
+  $('#mi-amthint').textContent = adj ? 'Type it positive — it is saved as a negative (deduction).' : 'Inclusive of fees. Tick a discount below if it is not yet deducted.';
+  $('#mi-amt').classList.toggle('neg', adj);
+  $('#mi-disc').hidden = adj; if (adj) clearDisc();
+  if (!silent && adj && !$('#mi-name').value) $('#mi-name').value = 'Discount';
+  renderPreview();
+}
+function calcAmt() { const q = Number($('#mi-qty').value), p = $('#mi-price').value; if (p !== '' && !isNaN(q)) $('#mi-amt').value = +(q * Math.abs(Number(p))).toFixed(2); renderPreview(); }
+function modeChange() {
+  const m = imMode(), adj = imAdj();
+  $('#mi-modehint').textContent = m === 'Equal' ? (adj ? 'The deduction is divided equally among the selected employees.' : 'The amount is divided equally among the selected employees.')
+    : m === 'Each' ? (adj ? 'Each selected employee gets this full deduction (e.g. ₱25 off each).' : 'Every selected employee is charged this full amount.')
+    : 'Divided by units (e.g. Puregold: units per person). Enter each person’s units below.';
+  renderPicker();
+}
+function renderPicker() {
+  const ppl = activePeople(); Object.keys(IM.sel).forEach(n => { if (!ppl.some(p => p.name === n)) ppl.push(person(n)); });
+  $('#mi-pick').innerHTML = ppl.map(p => '<span class="pk ' + (IM.sel[p.name] != null ? 'on' : '') + '" onclick="togglePick(decodeURIComponent(\'' + qa(p.name) + '\'))">' + av(p.name, 'sm') + esc(p.nick || p.name) + (p.type === 'Guest' ? ' <small class="hint">guest</small>' : '') + '<span class="tick">✓</span></span>').join('');
+  const showSh = imMode() === 'Shares';
+  $('#mi-shares-wrap').hidden = !showSh;
+  if (showSh) $('#mi-shares').innerHTML = sortNames(Object.keys(IM.sel)).map(n => '<div class="sr">' + av(n, 'xs') + '<span style="flex:1">' + esc(nick(n)) + '</span><input type="number" step="any" value="' + IM.sel[n] + '" oninput="IM.sel[decodeURIComponent(\'' + qa(n) + '\')]=Number(this.value)||0;renderPreview()"></div>').join('') || '<span class="hint">Select employees above first.</span>';
+  renderPreview();
+}
+function togglePick(n) { if (IM.sel[n] != null) delete IM.sel[n]; else IM.sel[n] = 1; renderPicker(); if (document.activeElement && document.activeElement.tagName === 'BUTTON') document.activeElement.blur(); }
+function pickAll(on) { IM.sel = {}; if (on) activePeople().forEach(p => IM.sel[p.name] = 1); renderPicker(); }
+function partsStr(sel) { sel = sel || IM.sel; return sortNames(Object.keys(sel)).map(n => n + '=' + (sel[n] || 0)).join('; '); }
+function shareChips(sh) { return sortNames(Object.keys(sh)).map(n => '<span class="chip">' + av(n, 'xs') + esc(nick(n)) + ' <b' + (sh[n] < 0 ? ' class="neg"' : '') + '>' + num(sh[n]) + '</b></span>').join(''); }
+function renderPreview() {
+  if (!IM) return;
+  renderDiscNet();
+  const sh = itemShares({ amount: signedAmt(), splitMode: imMode(), participants: partsStr() }), names = Object.keys(sh);
+  const tot = names.reduce((a, n) => a + sh[n], 0);
+  $('#mi-prev').innerHTML = names.length
+    ? '<b>Preview</b> — total <b' + (tot < 0 ? ' class="neg"' : '') + '>' + peso(tot) + '</b> for ' + names.length + ' employee(s)<div class="chips">' + shareChips(sh) + '</div>'
+    : '<span class="hint">Select who shares this ' + (imAdj() ? 'deduction' : 'item') + '.</span>';
+}
+function toggleGuestForm() { $('#mi-guest').hidden = !$('#mi-guest').hidden; if (!$('#mi-guest').hidden) $('#mg-name').focus(); }
+async function addGuest() {
+  const name = $('#mg-name').value.trim();
+  if (!name) { toast('Enter the guest’s full name.', true); $('#mg-name').focus(); return; }
+  await run('addGuest', [{ name, nick: $('#mg-nick').value.trim() }], 'Guest ' + name + ' added');
+  IM.sel[name] = 1;                       // auto-select the new guest
+  $('#mg-name').value = ''; $('#mg-nick').value = ''; $('#mi-guest').hidden = true;
+  renderPicker();
+}
+function readForm() {
+  const o = { item: $('#mi-name').value.trim(), qty: $('#mi-qty').value, amount: signedAmt(), disc: discPct(), splitMode: imMode(), participants: partsStr(), sel: Object.assign({}, IM.sel) };
+  if (!o.item) { toast('Enter the item name.', true); $('#mi-name').focus(); return null; }
+  if (o.amount === '' || Number(o.amount) === 0) { toast(discPct() === 100 ? 'A 100% discount leaves nothing to split.' : 'Enter the amount.', true); $('#mi-amt').focus(); return null; }
+  if (!Object.keys(IM.sel).length) { toast('Select at least one employee to split with.', true); return null; }
+  return o;
+}
+function resetForm() {   // keep type and split mode; employees reset to none for the next item
+  IM.sel = {}; renderPicker();
+  $('#mi-name').value = imAdj() ? 'Discount' : ''; $('#mi-amt').value = ''; $('#mi-price').value = ''; $('#mi-qty').value = 1;
+  renderPreview(); $('#mi-name').focus(); if (imAdj()) $('#mi-name').select();
+}
+function queueItem() {
+  const o = readForm(); if (!o) return;
+  if (IM.qEdit >= 0) { IM.queue[IM.qEdit] = o; IM.qEdit = -1; } else IM.queue.push(o);
+  renderQueue(); resetForm();
+}
+function editQueued(i) {
+  const o = IM.queue[i]; IM.qEdit = i; IM.sel = Object.assign({}, o.sel);
+  fillForm(o); renderQueue(); $('#mi-name').focus();
+}
+function removeQueued(i) { IM.queue.splice(i, 1); if (IM.qEdit === i) IM.qEdit = -1; else if (IM.qEdit > i) IM.qEdit--; renderQueue(); }
+function renderQueue() {
+  const q = IM.queue;
+  $('#mi-qwrap').hidden = !q.length;
+  $('#mi-add').innerHTML = IM.qEdit >= 0 ? '✓ Update in list' : '＋ Add to list <small class="hint" style="font-weight:600">(Enter)</small>';
+  $('#mi-save').textContent = IM.editId ? 'Save Item' : q.length ? 'Save all (' + q.length + ')' : 'Save';
+  if (!q.length) return;
+  const tot = q.reduce((a, o) => a + Object.values(itemShares(o)).reduce((x, y) => x + y, 0), 0);
+  $('#mi-qcount').textContent = q.length + ' item(s) · ' + peso(tot);
+  $('#mi-queue').innerHTML = '<thead><tr><th>Item</th><th class="n">Amount</th><th>Split</th><th></th></tr></thead><tbody>' +
+    q.map((o, i) => '<tr class="' + (i === IM.qEdit ? 'qsel' : '') + '"><td><b>' + esc(o.item) + '</b>' + (o.disc ? ' <span class="mode">less ' + o.disc + '%</span>' : '') + (o.splitMode !== 'Equal' ? ' <span class="mode">' + (o.splitMode === 'Each' ? 'Each' : 'By units') + '</span>' : '') + '</td>' +
+      '<td class="n' + (Number(o.amount) < 0 ? ' neg' : '') + '">' + num(toC(o.amount)) + '</td><td><div class="chips">' + shareChips(itemShares(o)) + '</div></td>' +
+      '<td class="act"><button class="ib" title="Edit" onclick="editQueued(' + i + ')">' + ICON.edit + '</button> <button class="ib del" title="Remove" onclick="removeQueued(' + i + ')">' + ICON.del + '</button></td></tr>').join('') + '</tbody>';
+}
+async function saveItems() {
+  if (IM.editId) {                                   // editing one existing item
+    const o = readForm(); if (!o) return;
+    await run('saveItem', [{ id: IM.editId, billId: IM.billId, item: o.item, qty: o.qty, amount: o.amount, splitMode: o.splitMode, participants: o.participants }], 'Item updated');
+    IM.queue = []; closeM('m-item'); return;
+  }
+  // include what is still typed in the form (if complete) so nothing is lost
+  if ($('#mi-name').value.trim() && $('#mi-amt').value !== '' && Object.keys(IM.sel).length) {
+    const o = readForm(); if (!o) return;
+    if (IM.qEdit >= 0) IM.queue[IM.qEdit] = o; else IM.queue.push(o);
+    IM.qEdit = -1;
+  }
+  if (!IM.queue.length) return toast('Add at least one item to the list.', true);
+  const items = IM.queue.map(o => ({ item: o.item, qty: o.qty, amount: o.amount, splitMode: o.splitMode, participants: o.participants }));
+  await run('saveItems', [IM.billId, items], items.length + ' item(s) saved');
+  IM.queue = []; closeM('m-item');
+}
+// Enter = "Add to list" from anywhere in the Add Items window (also right after clicking an employee)
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !IM || $('#m-item').hidden) return;
+  if (!$('#m-cf').hidden || !$('#pwin').hidden) return;               // a message box is on top
+  if (['mg-name', 'mg-nick'].includes(e.target.id)) { e.preventDefault(); addGuest(); return; }
+  if (['BUTTON', 'TEXTAREA', 'A', 'SELECT'].includes(e.target.tagName)) return;   // let buttons work normally
+  if (IM.editId) return;
+  e.preventDefault(); queueItem();
+});
+async function delItem(id) {
+  const it = D.items.find(x => x.id === id);
+  const r = await confirmBox('Delete item?', 'Delete <b>' + esc(it.item) + '</b> (' + peso(toC(it.amount)) + ')?', 'Delete');
+  if (r.ok) await run('deleteItem', [id], 'Item deleted');
+}
+
+/* ---------- Payment ---------- */
+let PAY = null;
+function openPay(soaId, n) {
+  const c = calc(soaId), p = c.per[n]; if (!p) return;
+  PAY = { soaId, n, due: p.total };
+  $('#mp-who').innerHTML = av(n, 'lg') + '<div><b style="font-size:16px">' + esc(person(n).name) + '</b><div class="hint">' + esc(c.s.name) + ' · Share ' + peso(p.total) + ' · ' + p.status + '</div></div>';
+  $('#mp-amt').value = p.pay ? p.pay.amountPaid : (p.total / 100).toFixed(2);
+  $('#mp-date').value = p.pay && p.pay.datePaid ? p.pay.datePaid : TODAY;
+  $('#mp-method').innerHTML = '<option value="">— Select —</option>' + D.methods.map(m => '<option>' + esc(m) + '</option>').join('');
+  $('#mp-method').value = p.pay ? p.pay.method : ''; $('#mp-notes').value = p.pay ? p.pay.notes : '';
+  openM('m-pay');
+}
+async function savePay(clear) {
+  await run('savePayment', [{ soaId: PAY.soaId, participant: PAY.n, amountPaid: clear ? 0 : $('#mp-amt').value, datePaid: $('#mp-date').value, method: $('#mp-method').value, notes: $('#mp-notes').value.trim(), clear }], clear ? 'Marked unpaid' : 'Payment saved');
+  closeM('m-pay');
+}
+async function allPaid() {
+  const c = calc(UI.sel);
+  const list = c.names.filter(n => !c.per[n].holder && (c.per[n].status === 'Unpaid' || c.per[n].status === 'Partial'));
+  const r = await confirmBox('Mark all as paid?', 'Record full payment today for: <b>' + list.map(n => esc(nick(n))).join(', ') + '</b>.', 'Mark paid');
+  if (!r.ok) return;
+  await run('markAllPaid', [UI.sel, list.map(n => ({ participant: n, amount: c.per[n].total / 100 })), TODAY, ''], 'All marked paid');
+}
+
+/* ---------- Receipts: paste / drop / browse ---------- */
+function openRc(billId) {
+  const s = D.soas.find(x => x.id === UI.sel); if (!s) return;
+  $('#mr-bill').innerHTML = '<option value="">Whole SOA (no specific bill)</option>' + (IDX.bills[s.id] || []).map(b => '<option value="' + b.id + '">' + esc(billLabel(b.id)) + (b.description ? ' — ' + esc(b.description) : '') + '</option>').join('');
+  $('#mr-bill').value = billId || ''; $('#mr-link').value = '';
+  if (!isOpen('m-rc')) clearPend('receipt');
+  openM('m-rc'); setTimeout(() => $('#pz-receipt').focus(), 50);
+}
+function clearPend(k) { UI.pend[k] = []; renderPend(k); }
+function renderPend(k) {
+  $('#pend-' + k).innerHTML = UI.pend[k].map((p, i) => '<div class="pi"><img src="' + p.dataUrl + '"><button onclick="UI.pend[\'' + k + '\'].splice(' + i + ',1);renderPend(\'' + k + '\')">×</button><span>' + esc(p.source) + ' · ' + Math.round(p.dataUrl.length * 0.75 / 1024) + ' KB</span></div>').join('');
+}
+function shrink(dataUrl, mime) {
+  return new Promise(res => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 2200; let w = img.width, h = img.height;
+      if (dataUrl.length < 1.4e6 && w <= max && h <= max) return res({ dataUrl, mime: mime || 'image/png' });
+      const k = Math.min(1, max / Math.max(w, h)); w = Math.round(w * k); h = Math.round(h * k);
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(img, 0, 0, w, h);
+      res({ dataUrl: cv.toDataURL('image/jpeg', 0.88), mime: 'image/jpeg' });
+    };
+    img.onerror = () => res({ dataUrl, mime });
+    img.src = dataUrl;
+  });
+}
+function addFiles(k, files, source) {
+  const imgs = [...files].filter(f => f && /^image\//.test(f.type));
+  if (!imgs.length) return toast('Only image files can be attached.', true);
+  imgs.forEach(f => {
+    const r = new FileReader();
+    r.onload = async () => { const o = await shrink(r.result, f.type); UI.pend[k].push({ ...o, source }); renderPend(k); };
+    r.readAsDataURL(f);
+  });
+}
+let PICK_KEY = 'receipt';
+function pickFiles(k) { PICK_KEY = k; $('#filepick').value = ''; $('#filepick').click(); }
+$('#filepick').addEventListener('change', e => addFiles(PICK_KEY, e.target.files, 'Upload'));
+['bill', 'receipt'].forEach(k => {
+  const z = $('#pz-' + k);
+  z.addEventListener('dragover', e => { e.preventDefault(); z.classList.add('drag'); });
+  z.addEventListener('dragleave', () => z.classList.remove('drag'));
+  z.addEventListener('drop', e => { e.preventDefault(); z.classList.remove('drag'); addFiles(k, e.dataTransfer.files, 'Upload'); });
+});
+document.addEventListener('paste', e => {
+  const files = [...(e.clipboardData ? e.clipboardData.items : [])].filter(i => i.kind === 'file' && /^image\//.test(i.type)).map(i => i.getAsFile());
+  if (!files.length) return;
+  if (isOpen('m-bill')) { e.preventDefault(); addFiles('bill', files, 'Pasted'); return; }
+  if (isOpen('m-rc')) { e.preventDefault(); addFiles('receipt', files, 'Pasted'); return; }
+  if (isOpen('m-item') || isOpen('m-soa') || isOpen('m-pay')) return;
+  const cur = D && D.soas.find(x => x.id === UI.sel);
+  if (UI.view === 'soa' && cur && canEditSoa(cur)) { e.preventDefault(); openRc(); addFiles('receipt', files, 'Pasted'); }
+});
+async function doUpload(soaId, billId, pend) {
+  const s = D.soas.find(x => x.id === soaId);
+  const label = (s ? s.name : 'SOA') + ' - ' + (billId ? billLabel(billId) : 'Receipt');
+  const files = pend.map(p => ({ data: p.dataUrl.split(',')[1], mimeType: p.mime, source: p.source }));
+  return run('uploadReceipts', [{ soaId, billId, label, files }], files.length + ' receipt(s) saved to Drive');
+}
+async function uploadRc() {
+  if (!UI.pend.receipt.length) return toast('Paste or choose at least one receipt image.', true);
+  await doUpload(UI.sel, $('#mr-bill').value, UI.pend.receipt.slice());
+  closeM('m-rc'); UI.tab = 'rc'; renderDetail();
+}
+async function linkRc() {
+  const url = $('#mr-link').value.trim(); if (!url) return toast('Paste a Google Drive link first.', true);
+  await run('linkReceipt', [{ soaId: UI.sel, billId: $('#mr-bill').value, url }], 'Receipt linked');
+  $('#mr-link').value = ''; if (!UI.pend.receipt.length) { closeM('m-rc'); UI.tab = 'rc'; renderDetail(); }
+}
+async function delAtt(id) {
+  const r = await confirmBox('Remove receipt?', 'Remove this receipt from the SOA?', 'Remove', 'Also move the image file in Drive to trash', true);
+  if (r.ok) await run('deleteAttachment', [id, r.opt], 'Receipt removed');
+}
+
+/* ===================== login & start ===================== */
+const SKEY = 'tfmrc_soa_session';
+function saveSession() { try { sessionStorage.setItem(SKEY, JSON.stringify(SESSION)); } catch (e) {} }
+function loadSession() { try { return JSON.parse(sessionStorage.getItem(SKEY) || 'null'); } catch (e) { return null; } }
+function clearSession() { SESSION = null; ME = null; AUTH = null; stopListening(); try { sessionStorage.removeItem(SKEY); sessionStorage.removeItem(DKEY); } catch (e) {} }
+// Last loaded data is kept in this browser tab only, so reopening/reloading shows the portal instantly
+const DKEY = 'tfmrc_soa_data';
+let snapT;
+function saveSnap(d) { clearTimeout(snapT); snapT = setTimeout(() => { try { sessionStorage.setItem(DKEY, JSON.stringify(d)); } catch (e) {} }, 300); }
+function loadSnap() { try { return JSON.parse(sessionStorage.getItem(DKEY) || 'null'); } catch (e) { return null; } }
+function syncing(on) { const a = $('#asof'); if (!a) return; a.style.opacity = on ? .6 : 1; if (on) a.textContent = 'Syncing…'; }
+
+function showLogin(msg) {
+  clearSession(); D = null;
+  document.querySelectorAll('.modal').forEach(m => m.hidden = true);
+  $('#splash').hidden = true; $('#login').hidden = false;
+  $('#lg-err').textContent = msg || ''; $('#lg-no').value = ''; $('#lg-go').disabled = false; $('#lg-go').textContent = 'Log in';
+  setTimeout(() => $('#lg-no').focus(), 60);
+}
+function showSplash(user, msg) {
+  $('#login').hidden = true; $('#splash').hidden = false;
+  ME = user;
+  $('#sp-av').innerHTML = av(user.name);
+  $('#sp-name').textContent = user.nick || user.name;
+  $('#sp-msg').textContent = msg || 'Loading your SOA portal';
+  $('#sp-role').innerHTML = roleBadge(user.role);
+}
+async function boot(snap) {
+  $('#sp-err').hidden = true; $('#sp-msg').hidden = false;
+  if (snap && snap.people && snap.me && SESSION && snap.me.name === SESSION.user.name) {
+    // instant: show the last data right away, then refresh quietly in the background
+    try { setData(snap); $('#splash').hidden = true; } catch (e) {}
+    syncing(true);
+    try { const fresh = await call('getAllData'); if (fresh && fresh.people) setData(fresh); }
+    catch (e) { const m = errMsg(e); if (/AUTH:/.test(m)) return showLogin(m.replace(/^.*?AUTH:\s*/, '')); $('#asof').textContent = D ? D.asOf : '—'; toast('Could not sync: ' + m, true); }
+    syncing(false); if (D) $('#asof').textContent = D.asOf;
+    return;
+  }
+  let d;
+  try { d = await call('getAllData'); }
+  catch (e) {
+    const m = errMsg(e);
+    if (/AUTH:/.test(m)) return showLogin(m.replace(/^.*?AUTH:\s*/, ''));
+    return bootError(m);
+  }
+  if (!d || !d.people) return bootError('No data came back from the database. Check the Firebase settings in config.js.');
+  try { setData(d); }
+  catch (e) { console.error(e); return bootError('Display error: ' + errMsg(e)); }
+  setTimeout(() => { $('#splash').hidden = true; }, 450);
+}
+function bootError(m) { $('#sp-msg').hidden = true; $('#sp-errmsg').textContent = m; $('#sp-err').hidden = false; }
+function retryBoot() { boot(); }
+$('#login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const no = $('#lg-no').value.trim();
+  if (!no) { $('#lg-err').textContent = 'Please enter your employee no.'; return; }
+  $('#lg-go').disabled = true; $('#lg-go').textContent = 'Checking…'; $('#lg-err').textContent = '';
+  try {
+    const r = await call('login', no);
+    SESSION = { token: r.token, user: r.user }; saveSession();
+    showSplash(r.user);
+    if (r.data && r.data.people) {            // data came with the login — no second trip
+      try { setData(r.data); setTimeout(() => { $('#splash').hidden = true; }, 350); }
+      catch (e2) { bootError('Display error: ' + errMsg(e2)); }
+    } else boot();
+  } catch (err) {
+    $('#lg-err').textContent = errMsg(err);
+    $('#lg-go').disabled = false; $('#lg-go').textContent = 'Log in';
+    const box = $('#lg-box'); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+    $('#lg-no').select();
+  }
+});
+$('#lg-eye').addEventListener('click', () => { const i = $('#lg-no'); i.type = i.type === 'password' ? 'text' : 'password'; i.focus(); });
+async function doLogout() {
+  // no confirmation: end the session on the server, then close the tab
+  showPW('<div class="pw-spin"></div><h4>Logging out…</h4><p>Ending your session.</p>', false);
+  if (SESSION && SESSION.token) {
+    try { await Promise.race([call('logout'), new Promise(r => setTimeout(r, 4000))]); } catch (e) {}
+  }
+  closePW();
+  showLogin('You have been logged out.');
+  // Browsers only let a page close a tab that was opened by a link/script (e.g. from the TFMRC Portal).
+  // If the browser refuses, the log-in screen simply stays.
+  try { window.top.close(); } catch (e) {}
+  try { window.close(); } catch (e) {}
+}
+
+$('#ms-name').addEventListener('input', () => $('#ms-name').dataset.auto = '');
+$('#ms-due').addEventListener('change', suggestSoaName);
+function start() {
+  // Auto log-in: opened from the TFMRC Portal with a one-time pass (?sso=...)
+  const pass = new URLSearchParams(location.search).get('sso');
+  if (pass && history.replaceState) history.replaceState(null, '', location.pathname);   // remove it from the address bar
+  if (pass) {
+    $('#login').hidden = true; $('#splash').hidden = false;
+    $('#sp-name').textContent = ''; $('#sp-msg').textContent = 'Signing you in';
+    call('ssoLogin', pass).then(r => {
+      // same as a normal log-in
+      SESSION = { token: r.token, user: r.user }; saveSession();
+      showSplash(r.user);
+      if (r.data && r.data.people) {
+        try { setData(r.data); setTimeout(() => { $('#splash').hidden = true; }, 350); }
+        catch (e2) { bootError('Display error: ' + errMsg(e2)); }
+      } else boot();
+    }).catch(err => {
+      // e.g. an expired link: use this tab's saved log-in, or show the normal log-in
+      const s = loadSession();
+      if (s && s.token && s.user) { SESSION = s; showSplash(s.user, 'Restoring your session'); boot(loadSnap()); }
+      else showLogin(errMsg(err));
+    });
+    return;
+  }
+  const s = loadSession();
+  if (s && s.token && s.user) { SESSION = s; showSplash(s.user, 'Restoring your session'); boot(loadSnap()); }
+  else showLogin('');
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+else start();
+</script>
+<script type="module">
+/* Firebase SDK — loads Firestore, then tells the page it is ready (window.FB) */
+const V = '10.12.2';
+try {
+  const cfg = (window.TFMRC_CONFIG || {}).firebase || {};
+  if (!cfg.projectId || /PASTE/.test(cfg.projectId)) throw new Error('The Firebase settings in config.js are not filled in yet.');
+  const appM = await import('https://www.gstatic.com/firebasejs/' + V + '/firebase-app.js');
+  const fs = await import('https://www.gstatic.com/firebasejs/' + V + '/firebase-firestore.js');
+  const app = appM.initializeApp(cfg);
+  let db;
+  try { db = fs.initializeFirestore(app, { localCache: fs.persistentLocalCache({ tabManager: fs.persistentMultipleTabManager() }) }); }
+  catch (e) { db = fs.getFirestore(app); }   // e.g. private browsing: no offline cache
+  window.FB = { db, collection: fs.collection, doc: fs.doc, getDoc: fs.getDoc, query: fs.query, where: fs.where, onSnapshot: fs.onSnapshot, writeBatch: fs.writeBatch };
+} catch (e) { window.FB_ERROR = (e && e.message) || String(e); }
+window.dispatchEvent(new Event('fb-ready'));
+</script>
+</body>
+</html>

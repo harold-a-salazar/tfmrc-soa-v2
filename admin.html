@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFMRC SOA Portal — Admin</title>
+<meta name="theme-color" content="#5C4AB7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{--pu:#5C4AB7;--pu2:#4A3A9E;--pu-t:#EFEDF9;--lav:#F2F1FA;--lime:#C8E878;--lime-t:#EEF6D4;--ink:#15131D;--pink:#D9578D;--pink-t:#FBE2EF;
+  --bg:#F6F4FC;--text:#1D2237;--muted:#7C7790;--line:#E7E4F2;--ok:#1F8A57;--ok-t:#E2F4EA;--warn:#B9741F;--warn-t:#FDF0DC}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.top{background:var(--pu);color:#fff;display:flex;align-items:center;gap:16px;padding:16px 28px;flex-wrap:wrap}
+.top h1{margin:0;font-size:22px;font-weight:800}
+.top p{margin:3px 0 0;color:var(--lime);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.top .right{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:13px}
+.strip{height:5px;background:var(--lime)}
+.wrap{max-width:1200px;margin:0 auto;padding:20px 24px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+h2{margin:0 0 6px;font-size:17px;font-weight:800}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.5}
+.btn{border:0;border-radius:10px;padding:9px 15px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:7px;min-height:40px;white-space:nowrap}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn-pu{background:var(--pu);color:#fff}.btn-pu:hover{background:var(--pu2)}
+.btn-out{background:#fff;border:1px solid #D2CDE6;color:var(--pu)}.btn-out:hover{background:var(--pu-t)}
+.btn-lime{background:var(--lime);color:var(--ink)}
+.btn-danger{background:#fff;border:1px solid #F0C3D6;color:var(--pink)}.btn-danger:hover{background:var(--pink-t)}
+.btn-sm{min-height:32px;padding:5px 10px;font-size:12.5px;border-radius:8px}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:9px;padding:6px 11px;cursor:pointer;font-weight:600}
+.tabs{display:flex;gap:4px;margin:0 0 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:10px 14px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--pu);border-bottom-color:var(--pu)}
+input[type=text],input[type=number],input[type=password],select,textarea{border:1px solid #D9D5E8;border-radius:9px;padding:7px 10px;background:#fff;outline:none;min-height:36px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--pu);box-shadow:0 0 0 3px rgba(92,74,183,.15)}
+textarea{min-height:260px;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.5}
+.chk{display:flex;gap:9px;align-items:flex-start;margin:8px 0;cursor:pointer}
+.chk input{width:17px;height:17px;accent-color:var(--pu);margin-top:1px;flex:none}
+table{width:100%;border-collapse:collapse}
+.tbl th{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px;background:var(--lav);border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:6px 6px;border-bottom:1px solid #F0EEF6;vertical-align:middle}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr.dirty td{background:var(--lime-t)}
+.badge{display:inline-flex;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.b-ok{background:var(--ok-t);color:var(--ok)}.b-no{background:var(--pink-t);color:var(--pink)}.b-mu{background:#F1F0F5;color:var(--muted)}
+.log{background:var(--ink);color:#E8E6F2;border-radius:12px;padding:12px 14px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.6;max-height:320px;overflow:auto;white-space:pre-wrap;margin-top:12px}
+.log .e{color:#FF9EC6}.log .o{color:var(--lime)}
+.warn{background:var(--warn-t);color:#7A4C10;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}
+.g3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+.signin{text-align:center;padding:40px 20px}
+.signin h2{font-size:20px}
+.row-actions{display:flex;gap:6px;justify-content:flex-end}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:600;z-index:80;max-width:90vw}
+.toast.err{background:var(--pink)}
+.team-wrap{overflow:auto}
+#team .f-name{min-width:190px}#team .f-nick{min-width:110px}#team .f-type,#team .f-status,#team .f-role{min-width:108px}#team .f-photo{min-width:150px}
+@media (max-width:800px){.g3{grid-template-columns:1fr}.wrap{padding:14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><h1>TFMRC SOA Portal — Admin</h1><p>Import · Team &amp; log-ins · Dropdown lists · Backup</p></div>
+  <div class="right"><span id="who"></span><button class="btn-ghost" id="btn-out" hidden>Sign out</button><a class="btn-ghost" href="index.html" style="text-decoration:none">Open portal ↗</a></div>
+</header>
+<div class="strip"></div>
+
+<div class="wrap">
+  <div class="card signin" id="sec-signin">
+    <h2>Admin sign-in</h2>
+    <p class="hint" id="signin-msg">Sign in with the Google account you put in the Firestore rules (setup guide, step 4).</p>
+    <button class="btn btn-pu" id="btn-in">Sign in with Google</button>
+  </div>
+
+  <div id="sec-main" hidden>
+    <div class="tabs">
+      <button data-tab="imp" class="on">1 · Import from Excel</button>
+      <button data-tab="team">2 · Team &amp; log-ins</button>
+      <button data-tab="lists">3 · Dropdown lists</button>
+      <button data-tab="bak">4 · Backup</button>
+    </div>
+
+    <!-- Import -->
+    <section data-sec="imp">
+      <div class="card">
+        <h2>Import from your "TFMRC SOA" Google Sheet</h2>
+        <p class="hint">In Google Sheets: <b>File ▸ Download ▸ Microsoft Excel (.xlsx)</b>, then choose the file here. Nothing is saved until you click <b>Import now</b>.</p>
+        <input type="file" id="imp-file" accept=".xlsx,.xls">
+        <div id="imp-sum"></div>
+        <div id="imp-opts" hidden>
+          <label class="chk"><input type="checkbox" id="o-people" checked><span><b>Employees, guests &amp; log-ins</b> (Employee + Guests tabs)<br><span class="hint">Untick this when restoring a backup file — backups have no employee numbers.</span></span></label>
+          <label class="chk"><input type="checkbox" id="o-data" checked><span><b>SOAs, bills, items, payments &amp; receipt links</b></span></label>
+          <label class="chk"><input type="checkbox" id="o-lists" checked><span><b>Dropdown lists</b> (Mapping tab: locations, payment methods, location types)</span></label>
+          <label class="chk"><input type="checkbox" id="o-logs" checked><span><b>Logs</b> (history only)</span></label>
+          <label class="chk"><input type="checkbox" id="o-clear" checked><span><b>Delete what is already in the portal first</b> for the parts ticked above<br><span class="hint">Keep this ticked for the first move and when you import again, so nothing is doubled.</span></span></label>
+          <button class="btn btn-pu" id="btn-imp">Import now</button>
+        </div>
+        <div class="log" id="imp-log" hidden></div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section data-sec="team" hidden>
+      <div class="card">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <div style="flex:1;min-width:260px"><h2>Team &amp; log-ins</h2>
+            <p class="hint">Employees log in with their <b>Employee No.</b> The number is stored scrambled, so it is never shown here — type a number in <b>New Employee No.</b> only to set or change it. <b>Access:</b> Admin = full · View = read only · blank = normal employee. Tick <b>Hide</b> for accounts that should not appear in lists (e.g. Visitor).</p></div>
+          <button class="btn btn-out" id="btn-add">＋ Add person</button>
+          <button class="btn btn-out" id="btn-team-reload">↻ Reload</button>
+        </div>
+        <div class="team-wrap"><table class="tbl" id="team" style="margin-top:12px;min-width:1280px"></table></div>
+        <p class="hint" style="margin-top:10px">Renaming someone does not rename them inside existing SOAs, items or payments (those keep the old name), same as in the old sheet.</p>
+      </div>
+    </section>
+
+    <!-- Lists -->
+    <section data-sec="lists" hidden>
+      <div class="card">
+        <h2>Dropdown lists</h2>
+        <p class="hint">One entry per line. For locations write <b>Name | Type</b> (e.g. <code>Jollibee | Restaurant</code>). New locations added from the portal's Add Bill window also appear here.</p>
+        <div class="g3" style="margin-top:12px">
+          <div><b>Locations</b><textarea id="l-locs"></textarea></div>
+          <div><b>Payment methods</b><textarea id="l-methods"></textarea></div>
+          <div><b>Location types</b><textarea id="l-types"></textarea></div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px"><button class="btn btn-pu" id="btn-lists">Save lists</button><button class="btn btn-out" id="btn-lists-reload">↻ Reload</button></div>
+      </div>
+    </section>
+
+    <!-- Backup -->
+    <section data-sec="bak" hidden>
+      <div class="card">
+        <h2>Backup to Excel</h2>
+        <p class="hint">Downloads everything in the portal as an .xlsx file with the same tabs and columns as the old "TFMRC SOA" sheet (Employee numbers are left blank because they are stored scrambled). Good for monthly records, or to look at the data in Excel.</p>
+        <button class="btn btn-pu" id="btn-bak">Download backup (.xlsx)</button>
+        <div class="log" id="bak-log" hidden></div>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script type="module">
+const V = '10.12.2';
+const CFG = window.TFMRC_CONFIG || {};
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const p2 = n => String(n).padStart(2, '0');
+let F = null;          // Firebase functions + db + auth
+let tT;
+function toast(m, err) { const t = $('#toast'); t.textContent = m; t.className = 'toast' + (err ? ' err' : ''); t.hidden = false; clearTimeout(tT); tT = setTimeout(() => t.hidden = true, err ? 7000 : 2800); }
+function nice(e) {
+  const c = String((e && e.code) || '');
+  if (/permission-denied/.test(c)) return 'Permission denied — is this Google account the admin e-mail in the Firestore rules? (setup guide, step 4)';
+  if (/popup|unauthorized-domain/.test(c)) return (e.message || c) + ' — check Authentication ▸ Settings ▸ Authorized domains (setup guide, step 5).';
+  return (e && e.message) || String(e);
+}
+
+/* ---------- shared helpers (must match index.html) ---------- */
+const normNo = v => { const s = String(v == null ? '' : v).trim(); return /^\d+(\.0+)?$/.test(s) ? String(Number(s)) : s; };
+async function hashNo(no) {
+  if (!window.crypto || !crypto.subtle) throw new Error('Please open this page through its https:// link (GitHub Pages).');
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode((CFG.loginSalt || '') + '|' + no));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function driveId(v) {
+  const s = String(v || '');
+  const m = s.match(/\/d\/([-\w]{20,})/) || s.match(/[?&]id=([-\w]{20,})/) || s.match(/^([-\w]{25,})$/);
+  return m ? m[1] : '';
+}
+function roleOf(v) { const s = String(v || '').trim().toLowerCase(); if (/^(yes|y|admin|true)$/.test(s)) return 'Admin'; if (/^view/.test(s)) return 'View'; return 'Employee'; }
+function nowStamp() { const d = new Date(Date.now() + 8 * 36e5); return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()) + ' ' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) + ':' + p2(d.getUTCSeconds()); }
+
+/* ---------- start ---------- */
+async function boot() {
+  try {
+    const cfg = CFG.firebase || {};
+    if (!cfg.projectId || /PASTE/.test(cfg.projectId)) throw new Error('Fill in the Firebase settings in config.js first (setup guide, step 3).');
+    if (!window.XLSX) throw new Error('The Excel library did not load. Check your internet connection and reload.');
+    const appM = await import('https://www.gstatic.com/firebasejs/' + V + '/firebase-app.js');
+    const fs = await import('https://www.gstatic.com/firebasejs/' + V + '/firebase-firestore.js');
+    const au = await import('https://www.gstatic.com/firebasejs/' + V + '/firebase-auth.js');
+    const app = appM.initializeApp(cfg);
+    F = Object.assign({ db: fs.getFirestore(app), auth: au.getAuth(app) }, fs, {
+      GoogleAuthProvider: au.GoogleAuthProvider, signInWithPopup: au.signInWithPopup, signOut: au.signOut, onAuthStateChanged: au.onAuthStateChanged });
+    F.onAuthStateChanged(F.auth, u => {
+      $('#sec-signin').hidden = !!u; $('#sec-main').hidden = !u; $('#btn-out').hidden = !u;
+      $('#who').textContent = u ? u.email : '';
+      if (u) { loadTeam(); loadLists(); }
+    });
+  } catch (e) { $('#signin-msg').innerHTML = '<b style="color:var(--pink)">' + esc(nice(e)) + '</b>'; $('#btn-in').disabled = true; }
+}
+$('#btn-in').onclick = async () => {
+  try { await F.signInWithPopup(F.auth, new F.GoogleAuthProvider()); } catch (e) { toast(nice(e), true); }
+};
+$('#btn-out').onclick = () => F.signOut(F.auth);
+$$('.tabs button').forEach(b => b.onclick = () => {
+  $$('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  $$('[data-sec]').forEach(s => s.hidden = s.dataset.sec !== b.dataset.tab);
+});
+
+/* ---------- writing in batches ---------- */
+async function commitOps(ops, say) {
+  for (let i = 0; i < ops.length; i += 400) {
+    const b = F.writeBatch(F.db);
+    ops.slice(i, i + 400).forEach(o => {
+      const ref = o.c === 'logs' && !o.id ? F.doc(F.collection(F.db, 'logs')) : F.doc(F.db, o.c, o.id);
+      if (o.t === 'del') b.delete(ref); else b.set(ref, o.data);
+    });
+    await b.commit();
+    if (say) say(Math.min(i + 400, ops.length) + ' / ' + ops.length);
+  }
+}
+
+/* =================== 1. IMPORT =================== */
+// [field, sheet header, kind, old header]   kind: s=text d=date t=date+time n=number
+const MAP = {
+  soas: { sheet: 'SOA', f: [['id', 'SOA ID', 's'], ['name', 'SOA Name', 's'], ['holder', 'CC Holder', 's'], ['card', 'Card / Bank', 's'], ['stmtDate', 'Statement Date', 'd'],
+    ['dueDate', 'Due Date (Cutoff)', 'd'], ['notes', 'Notes', 's'], ['folderUrl', 'Receipts Folder', 's'], ['createdAt', 'Created At', 't'], ['updatedAt', 'Updated At', 't']] },
+  bills: { sheet: 'Bills', f: [['id', 'Bill ID', 's'], ['soaId', 'SOA ID', 's'], ['billDate', 'Bill Date', 'd'], ['location', 'Location', 's'], ['description', 'Description', 's'],
+    ['refNo', 'Ref / Receipt No.', 's', 'Ref / Check No.'], ['receiptTotal', 'Receipt Total', 'n'], ['discountType', 'Discount Type', 's'], ['discountValue', 'Discount Value', 'n'],
+    ['fees', 'Fees / Service Charge', 'n'], ['feeSplit', 'Fee Split', 's'], ['notes', 'Notes', 's'], ['createdAt', 'Created At', 't'], ['updatedAt', 'Updated At', 't']] },
+  items: { sheet: 'Items', f: [['id', 'Item ID', 's'], ['billId', 'Bill ID', 's'], ['soaId', 'SOA ID', 's'], ['item', 'Item', 's'], ['qty', 'Qty', 'n'], ['amount', 'Amount', 'n'],
+    ['splitMode', 'Split Mode', 's'], ['participants', 'Participants', 's'], ['createdAt', 'Created At', 't'], ['updatedAt', 'Updated At', 't']] },
+  payments: { sheet: 'Payments', f: [['id', 'Payment ID', 's'], ['soaId', 'SOA ID', 's'], ['participant', 'Participant', 's'], ['amountPaid', 'Amount Paid', 'n'], ['datePaid', 'Date Paid', 'd'],
+    ['method', 'Method', 's'], ['notes', 'Notes', 's'], ['updatedAt', 'Updated At', 't']] },
+  attachments: { sheet: 'Attachments', f: [['id', 'Attachment ID', 's'], ['soaId', 'SOA ID', 's'], ['billId', 'Bill ID', 's'], ['fileName', 'File Name', 's'], ['fileId', 'File ID', 's'],
+    ['url', 'File URL', 's'], ['source', 'Source', 's'], ['createdAt', 'Created At', 't']] }
+};
+const asDate = v => { if (v instanceof Date) return v.getFullYear() + '-' + p2(v.getMonth() + 1) + '-' + p2(v.getDate()); const m = String(v || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[0] : String(v || '').trim(); };
+const asStamp = v => { if (v instanceof Date) { const d = new Date(Math.round(v.getTime() / 1000) * 1000); return asDate(d) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()); } return String(v || '').trim(); };
+const asNum = v => { if (v === '' || v == null) return ''; const n = Number(v); return isNaN(n) ? '' : n; };
+const asStr = v => v == null ? '' : v instanceof Date ? asDate(v) : String(v).trim();
+const conv = { s: asStr, d: asDate, t: asStamp, n: asNum };
+function rowsOf(wb, name) { const ws = wb.Sheets[name]; return ws ? XLSX.utils.sheet_to_json(ws, { defval: '', raw: true }) : null; }
+const findKey = (row, re) => Object.keys(row).find(k => re.test(String(k).trim()));
+
+function parseWorkbook(wb) {
+  const out = { warn: [] };
+  Object.entries(MAP).forEach(([c, m]) => {
+    const rows = rowsOf(wb, m.sheet);
+    if (!rows) { out[c] = []; out.warn.push('No "' + m.sheet + '" tab found.'); return; }
+    out[c] = rows.map((r, i) => {
+      const o = { seq: i + 1 };
+      m.f.forEach(([k, h, kind, old]) => { const v = r[h] !== undefined ? r[h] : (old && r[old] !== undefined ? r[old] : ''); o[k] = conv[kind](v); });
+      return o;
+    }).filter(o => o.id);
+  });
+  // createdAt / updatedAt must never be blank (the portal loads recent records by these dates)
+  const now = nowStamp();
+  out.soas.forEach(o => o.createdAt = o.createdAt || o.updatedAt || (o.stmtDate || o.dueDate ? (o.stmtDate || o.dueDate) + ' 00:00:00' : now));
+  out.bills.forEach(o => o.createdAt = o.createdAt || o.updatedAt || now);
+  out.items.forEach(o => o.createdAt = o.createdAt || o.updatedAt || now);
+  out.attachments.forEach(o => o.createdAt = o.createdAt || now);
+  out.payments.forEach(o => o.updatedAt = o.updatedAt || (o.datePaid ? o.datePaid + ' 00:00:00' : now));
+  ['soas', 'bills', 'items'].forEach(c => out[c].forEach(o => o.updatedAt = o.updatedAt || o.createdAt));
+  out.items.forEach(o => { if (!o.splitMode) o.splitMode = 'Equal'; });
+
+  // people
+  out.people = [];
+  const emp = rowsOf(wb, 'Employee') || [];
+  if (!rowsOf(wb, 'Employee')) out.warn.push('No "Employee" tab found.');
+  emp.forEach((r, i) => {
+    const kN = findKey(r, /^(employee\s*name|name)$/i), kS = findKey(r, /^status/i), kK = findKey(r, /^nick/i), kNo = findKey(r, /^employe+\s*(no|#|num)/i), kP = findKey(r, /^(profile|photo)/i), kA = findKey(r, /^(admin|access|role)/i);
+    const name = asStr(kN ? r[kN] : ''); if (!name) return;
+    const p = { id: 'E' + p2(i + 1), name, nick: asStr(kK ? r[kK] : '') || name.split(' ')[0], status: asStr(kS ? r[kS] : '') || 'Active', photoId: driveId(kP ? r[kP] : ''),
+      type: 'Employee', role: roleOf(kA ? r[kA] : ''), order: i, hidden: name.toLowerCase() === 'visitor', empNo: normNo(kNo ? r[kNo] : '') };
+    if (!p.empNo) out.warn.push(name + ' has no Employee No. — they will not be able to log in until you set one in the Team tab.');
+    out.people.push(p);
+  });
+  (rowsOf(wb, 'Guests') || []).forEach((r, i) => {
+    const name = asStr(r['Name']); if (!name) return;
+    out.people.push({ id: 'G' + p2(i + 1), name, nick: asStr(r['Nickname']) || name.split(' ')[0], status: asStr(r['Status']) || 'Active', photoId: driveId(r['Profile']), type: 'Guest', role: '', order: 1000 + i, hidden: false });
+  });
+  // dropdown lists
+  const map = rowsOf(wb, 'Mapping') || [];
+  out.mapping = { locations: [], methods: [], types: [] };
+  map.forEach(r => {
+    if (asStr(r['Location'])) out.mapping.locations.push({ name: asStr(r['Location']), type: asStr(r['Location Type']) });
+    if (asStr(r['Payment Method'])) out.mapping.methods.push(asStr(r['Payment Method']));
+    if (asStr(r['Location Types'])) out.mapping.types.push(asStr(r['Location Types']));
+  });
+  // logs
+  out.logs = (rowsOf(wb, 'Logs') || []).filter(r => r['Action']).map(r => ({ timestamp: asStamp(r['Timestamp']), action: asStr(r['Action']), details: asStr(r['Details']) }));
+  // checks
+  const ids = new Set(out.soas.map(s => s.id)), bids = new Set(out.bills.map(b => b.id));
+  const orphanB = out.bills.filter(b => !ids.has(b.soaId)).length, orphanI = out.items.filter(i => !bids.has(i.billId)).length;
+  if (orphanB) out.warn.push(orphanB + ' bill(s) point to an SOA that is not in the SOA tab.');
+  if (orphanI) out.warn.push(orphanI + ' item(s) point to a bill that is not in the Bills tab.');
+  return out;
+}
+
+let PARSED = null;
+$('#imp-file').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const wb = XLSX.read(await f.arrayBuffer(), { cellDates: true });
+    PARSED = parseWorkbook(wb);
+    const P = PARSED, emps = P.people.filter(p => p.type === 'Employee');
+    $('#imp-sum').innerHTML = '<table class="tbl" style="margin:14px 0;max-width:520px"><tr><th>What</th><th class="n">Rows found</th></tr>' +
+      [['Employees (with Employee No.)', emps.length + ' (' + emps.filter(p => p.empNo).length + ')'], ['Guests', P.people.length - emps.length], ['SOAs', P.soas.length], ['Bills', P.bills.length],
+       ['Items', P.items.length], ['Payments', P.payments.length], ['Receipt links', P.attachments.length], ['Locations · methods · types', P.mapping.locations.length + ' · ' + P.mapping.methods.length + ' · ' + P.mapping.types.length], ['Log lines', P.logs.length]]
+        .map(r => '<tr><td>' + esc(r[0]) + '</td><td class="n">' + esc(r[1]) + '</td></tr>').join('') + '</table>' +
+      (P.warn.length ? '<div class="warn">⚠ ' + P.warn.map(esc).join('<br>⚠ ') + '</div>' : '');
+    $('#imp-opts').hidden = false;
+    if (!emps.some(p => p.empNo)) $('#o-people').checked = false;     // looks like a backup file
+  } catch (err) { toast('Could not read that file: ' + nice(err), true); }
+};
+
+$('#btn-imp').onclick = async () => {
+  if (!PARSED) return;
+  const o = { people: $('#o-people').checked, data: $('#o-data').checked, lists: $('#o-lists').checked, logs: $('#o-logs').checked, clear: $('#o-clear').checked };
+  if (!o.people && !o.data && !o.lists && !o.logs) return toast('Tick at least one part to import.', true);
+  if (!confirm('Import now?' + (o.clear ? '\n\nWhat is already in the portal for the ticked parts will be replaced.' : ''))) return;
+  const L = $('#imp-log'); L.hidden = false; L.innerHTML = '';
+  const say = (m, cls) => { L.innerHTML += '<span class="' + (cls || '') + '">' + esc(m) + '</span>\n'; L.scrollTop = L.scrollHeight; };
+  $('#btn-imp').disabled = true;
+  try {
+    const P = PARSED, colls = [];
+    if (o.people) colls.push('people', 'logins');
+    if (o.data) colls.push('soas', 'bills', 'items', 'payments', 'attachments');
+    if (o.logs) colls.push('logs');
+    if (o.clear) {
+      const dels = [];
+      for (const c of colls) { const snap = await F.getDocs(F.collection(F.db, c)); snap.forEach(d => dels.push({ t: 'del', c, id: d.id })); say('Found ' + snap.size + ' old record(s) in ' + c); }
+      if (dels.length) { say('Deleting old records…'); await commitOps(dels, m => say('  deleted ' + m)); }
+    }
+    const ops = [];
+    if (o.people) {
+      const seen = {};
+      for (const p of P.people) {
+        const { empNo, id, ...data } = p;
+        ops.push({ t: 'set', c: 'people', id, data });
+        if (p.type === 'Employee' && empNo) {
+          const h = await hashNo(empNo);
+          if (seen[h]) { say('⚠ ' + p.name + ' has the same Employee No. as ' + seen[h] + ' — skipped their log-in.', 'e'); continue; }
+          seen[h] = p.name;
+          ops.push({ t: 'set', c: 'logins', id: h, data: { name: p.name, nick: p.nick, photoId: p.photoId, role: p.role, status: p.status } });
+        }
+      }
+    }
+    if (o.data) ['soas', 'bills', 'items', 'payments', 'attachments'].forEach(c => P[c].forEach(r => ops.push({ t: 'set', c, id: r.id, data: r })));
+    if (o.lists) ops.push({ t: 'set', c: 'settings', id: 'mapping', data: P.mapping });
+    if (o.logs) P.logs.forEach(r => ops.push({ t: 'set', c: 'logs', data: r }));
+    say('Saving ' + ops.length + ' record(s)…');
+    await commitOps(ops, m => say('  saved ' + m));
+    say('✓ Import finished. Open the portal and log in with your Employee No.', 'o');
+    loadTeam(); loadLists();
+  } catch (e) { say('✗ ' + nice(e), 'e'); }
+  $('#btn-imp').disabled = false;
+};
+
+/* =================== 2. TEAM =================== */
+let PEOPLE = [], LOGINS = [];
+async function loadTeam() {
+  try {
+    const [ps, ls] = await Promise.all([F.getDocs(F.collection(F.db, 'people')), F.getDocs(F.collection(F.db, 'logins'))]);
+    PEOPLE = []; ps.forEach(d => PEOPLE.push(Object.assign({}, d.data(), { id: d.id })));
+    LOGINS = []; ls.forEach(d => LOGINS.push(Object.assign({}, d.data(), { id: d.id })));
+    PEOPLE.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+    renderTeam();
+  } catch (e) { $('#team').innerHTML = '<tr><td class="hint" style="color:var(--pink)">' + esc(nice(e)) + '</td></tr>'; }
+}
+const sel = (cls, opts, v) => '<select class="' + cls + '">' + opts.map(o => '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(v) ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select>';
+function rowHTML(p) {
+  const hasLogin = LOGINS.some(l => l.name === p.name);
+  return '<tr data-id="' + esc(p.id || '') + '" data-name="' + esc(p.name || '') + '">' +
+    '<td><input type="text" class="f-name" value="' + esc(p.name || '') + '" placeholder="Full name"></td>' +
+    '<td><input type="text" class="f-nick" value="' + esc(p.nick || '') + '"></td>' +
+    '<td>' + sel('f-type', [['Employee', 'Employee'], ['Guest', 'Guest']], p.type || 'Employee') + '</td>' +
+    '<td>' + sel('f-status', [['Active', 'Active'], ['Inactive', 'Inactive']], p.status || 'Active') + '</td>' +
+    '<td>' + sel('f-role', [['Employee', '—'], ['Admin', 'Admin'], ['View', 'View']], p.role || 'Employee') + '</td>' +
+    '<td style="text-align:center"><input type="checkbox" class="f-hidden"' + (p.hidden ? ' checked' : '') + '></td>' +
+    '<td><input type="text" class="f-photo" value="' + esc(p.photoId ? 'https://drive.google.com/file/d/' + p.photoId + '/view' : '') + '" placeholder="Drive link"></td>' +
+    '<td><input type="number" class="f-order" value="' + esc(p.order == null ? '' : p.order) + '" style="width:70px"></td>' +
+    '<td>' + ((p.type || 'Employee') === 'Guest' ? '<span class="badge b-mu">guest</span>' : hasLogin ? '<span class="badge b-ok">✓ set</span>' : '<span class="badge b-no">none</span>') + '</td>' +
+    '<td><input type="password" class="f-no" placeholder="' + ((p.type || 'Employee') === 'Guest' ? 'not needed' : hasLogin ? 'keep current' : 'required') + '"' + ((p.type || 'Employee') === 'Guest' ? ' disabled' : '') + ' autocomplete="new-password" style="width:120px"></td>' +
+    '<td><div class="row-actions"><button class="btn btn-pu btn-sm b-save">Save</button><button class="btn btn-danger btn-sm b-del">Delete</button></div></td></tr>';
+}
+function renderTeam() {
+  $('#team').innerHTML = '<thead><tr><th>Name</th><th>Nickname</th><th>Type</th><th>Status</th><th>Access</th><th>Hide</th><th>Photo (Drive link)</th><th>Order</th><th>Log-in</th><th>New Employee No.</th><th></th></tr></thead><tbody>' +
+    PEOPLE.map(rowHTML).join('') + '</tbody>';
+  wireRows();
+}
+function wireRows() {
+  $$('#team tbody tr').forEach(tr => {
+    tr.querySelectorAll('input,select').forEach(i => i.oninput = () => tr.classList.add('dirty'));
+    tr.querySelector('.f-type').onchange = e => { const g = e.target.value === 'Guest', n = tr.querySelector('.f-no'); n.disabled = g; n.placeholder = g ? 'not needed' : 'required'; tr.classList.add('dirty'); };
+    tr.querySelector('.b-save').onclick = () => saveRow(tr);
+    tr.querySelector('.b-del').onclick = () => delRow(tr);
+  });
+}
+$('#btn-add').onclick = () => {
+  const tb = $('#team tbody'); if (!tb) return;
+  tb.insertAdjacentHTML('beforeend', rowHTML({ type: 'Employee', status: 'Active', role: 'Employee', order: PEOPLE.length }));
+  wireRows(); tb.lastElementChild.classList.add('dirty'); tb.lastElementChild.querySelector('.f-name').focus();
+};
+$('#btn-team-reload').onclick = loadTeam;
+async function saveRow(tr) {
+  const v = c => tr.querySelector(c).value.trim();
+  const oldName = tr.dataset.name || '', id = tr.dataset.id || ('P-' + Date.now().toString(36));
+  const d = { name: v('.f-name'), nick: v('.f-nick'), type: v('.f-type'), status: v('.f-status'), role: v('.f-type') === 'Guest' ? '' : v('.f-role'),
+    hidden: tr.querySelector('.f-hidden').checked, photoId: driveId(v('.f-photo')), order: Number(v('.f-order')) || 0 };
+  const newNo = normNo(v('.f-no'));
+  if (!d.name) return toast('Enter the name.', true);
+  d.nick = d.nick || d.name.split(' ')[0];
+  if (PEOPLE.some(p => p.id !== tr.dataset.id && String(p.name).toLowerCase() === d.name.toLowerCase())) return toast(d.name + ' is already on the list.', true);
+  const mine = LOGINS.filter(l => l.name === (oldName || d.name));
+  if (d.type === 'Employee' && !newNo && !mine.length) return toast('Enter an Employee No. for ' + d.name + ' so they can log in.', true);
+  if (oldName && oldName !== d.name && !confirm('Rename "' + oldName + '" to "' + d.name + '"?\n\nExisting SOAs, items and payments keep the old name.')) return;
+  try {
+    const b = F.writeBatch(F.db);
+    b.set(F.doc(F.db, 'people', id), d);
+    const login = { name: d.name, nick: d.nick, photoId: d.photoId, role: d.role || 'Employee', status: d.status };
+    if (d.type === 'Guest') mine.forEach(l => b.delete(F.doc(F.db, 'logins', l.id)));
+    else if (newNo) {
+      const h = await hashNo(newNo);
+      const other = LOGINS.find(l => l.id === h && l.name !== oldName && l.name !== d.name);
+      if (other) return toast('That Employee No. is already used by ' + other.name + '.', true);
+      mine.forEach(l => { if (l.id !== h) b.delete(F.doc(F.db, 'logins', l.id)); });
+      b.set(F.doc(F.db, 'logins', h), login);
+    } else mine.forEach(l => b.set(F.doc(F.db, 'logins', l.id), login));
+    await b.commit();
+    toast('Saved ' + d.name + '.'); loadTeam();
+  } catch (e) { toast(nice(e), true); }
+}
+async function delRow(tr) {
+  const name = tr.dataset.name;
+  if (!tr.dataset.id) { tr.remove(); return; }
+  if (!confirm('Delete ' + name + ' from the team list and remove their log-in?\n\nTheir past SOAs and payments are not touched.')) return;
+  try {
+    const b = F.writeBatch(F.db);
+    b.delete(F.doc(F.db, 'people', tr.dataset.id));
+    LOGINS.filter(l => l.name === name).forEach(l => b.delete(F.doc(F.db, 'logins', l.id)));
+    await b.commit(); toast('Deleted ' + name + '.'); loadTeam();
+  } catch (e) { toast(nice(e), true); }
+}
+
+/* =================== 3. LISTS =================== */
+async function loadLists() {
+  try {
+    const s = await F.getDoc(F.doc(F.db, 'settings', 'mapping'));
+    const m = s.exists() ? s.data() : {};
+    $('#l-locs').value = (m.locations || []).map(l => l.name + (l.type ? ' | ' + l.type : '')).join('\n');
+    $('#l-methods').value = (m.methods || []).join('\n');
+    $('#l-types').value = (m.types || []).join('\n');
+  } catch (e) { toast(nice(e), true); }
+}
+const lines = id => [...new Set($(id).value.split('\n').map(x => x.trim()).filter(Boolean))];
+$('#btn-lists').onclick = async () => {
+  const locations = lines('#l-locs').map(x => { const i = x.indexOf('|'); return i < 0 ? { name: x, type: 'Others' } : { name: x.slice(0, i).trim(), type: x.slice(i + 1).trim() || 'Others' }; }).filter(l => l.name);
+  try { await F.setDoc(F.doc(F.db, 'settings', 'mapping'), { locations, methods: lines('#l-methods'), types: lines('#l-types') }); toast('Lists saved.'); loadLists(); }
+  catch (e) { toast(nice(e), true); }
+};
+$('#btn-lists-reload').onclick = loadLists;
+
+/* =================== 4. BACKUP =================== */
+$('#btn-bak').onclick = async () => {
+  const L = $('#bak-log'); L.hidden = false; L.textContent = 'Reading the database…\n';
+  $('#btn-bak').disabled = true;
+  try {
+    const get = async c => { const s = await F.getDocs(F.collection(F.db, c)); const a = []; s.forEach(d => a.push(Object.assign({}, d.data(), { id: d.id }))); L.textContent += c + ': ' + a.length + '\n'; return a; };
+    const wb = XLSX.utils.book_new();
+    const add = (name, aoa) => XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), name);
+    const people = await get('people');
+    people.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+    const photo = id => id ? 'https://drive.google.com/file/d/' + id + '/view' : '';
+    add('Employee', [['Employee Name', 'Status', 'Nickname', 'Employe No.', 'Profile', 'Admin']].concat(people.filter(p => p.type !== 'Guest').map(p => [p.name, p.status, p.nick, '', photo(p.photoId), p.role === 'Admin' ? 'Yes' : p.role === 'View' ? 'View' : ''])));
+    add('Guests', [['Name', 'Nickname', 'Status', 'Profile']].concat(people.filter(p => p.type === 'Guest').map(p => [p.name, p.nick, p.status, photo(p.photoId)])));
+    const ms = await F.getDoc(F.doc(F.db, 'settings', 'mapping')), m = ms.exists() ? ms.data() : {};
+    const n = Math.max((m.locations || []).length, (m.methods || []).length, (m.types || []).length), mrows = [['Location', 'Location Type', 'Payment Method', 'Location Types']];
+    for (let i = 0; i < n; i++) { const l = (m.locations || [])[i]; mrows.push([l ? l.name : '', l ? l.type : '', (m.methods || [])[i] || '', (m.types || [])[i] || '']); }
+    add('Mapping', mrows);
+    for (const [c, mp] of Object.entries(MAP)) {
+      const rows = await get(c);
+      rows.sort((a, b) => String(a.createdAt || a.updatedAt || '').localeCompare(String(b.createdAt || b.updatedAt || '')) || (Number(a.seq) || 0) - (Number(b.seq) || 0));
+      add(mp.sheet, [mp.f.map(x => x[1])].concat(rows.map(r => mp.f.map(x => r[x[0]] == null ? '' : r[x[0]]))));
+    }
+    try {
+      const logs = await get('logs');
+      logs.sort((a, b) => String(a.timestamp).localeCompare(String(b.timestamp)));
+      add('Logs', [['Timestamp', 'Action', 'Details']].concat(logs.map(r => [r.timestamp, r.action, r.details])));
+    } catch (e) { L.textContent += 'logs: skipped (' + nice(e) + ')\n'; }
+    const d = new Date();
+    XLSX.writeFile(wb, 'TFMRC SOA backup ' + d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + '.xlsx');
+    L.textContent += '✓ Downloaded.\n';
+  } catch (e) { L.textContent += '✗ ' + nice(e) + '\n'; }
+  $('#btn-bak').disabled = false;
+};
+
+boot();
+</script>
+</body>
+</html>
