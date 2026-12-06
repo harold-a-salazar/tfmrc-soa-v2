@@ -16,7 +16,7 @@ window.TFMRC_CONFIG = {
   },
 
   // 2) Apps Script ▸ Deploy ▸ New deployment ▸ Web app — the URL that ends with /exec
-  bridgeUrl: 'PASTE_HERE',
+  bridgeUrl: 'https://script.google.com/macros/s/AKfycbxAliT55aAiFTWXOs8ChR31S_DJup1y-wXBuN0USaqeevauKF9JnjEsoTy11QMShNJsSg/exec',
 
   // 3) Must be EXACTLY the same text as the BRIDGE_KEY script property in Apps Script
   bridgeKey: 'q-J-VOArPJ1URr15hdjex22KZQu1hRQv',
