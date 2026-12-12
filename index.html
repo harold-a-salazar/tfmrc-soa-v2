@@ -237,6 +237,27 @@ table{width:100%;border-collapse:collapse}
 .empty b{display:block;color:var(--text);font-size:17px;margin-bottom:6px}
 
 /* modal */
+/* Pay Here QR pop-up */
+.qx-sum{background:var(--lime-t);border-radius:10px;padding:9px 12px;font-size:13px;margin-bottom:14px}
+.qx-grp{margin-bottom:18px}.qx-grp:last-child{margin-bottom:0}
+.qx-gh{display:flex;align-items:center;gap:10px;margin-bottom:10px}.qx-gh b{font-size:15px}
+.qx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.qx-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.qx-top{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;color:#fff;font-size:12.5px}.qx-top span{font-size:11.5px;font-weight:600;opacity:.95}
+.qx-img{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;cursor:zoom-in;border-bottom:1px solid var(--line);padding:8px;text-align:center}
+.qx-img img{max-width:100%;max-height:100%;object-fit:contain}
+.qx-nm{padding:8px 11px 2px;font-weight:700;font-size:12.5px;line-height:1.3}
+.qx-act{display:flex;gap:6px;padding:8px 10px 10px;margin-top:auto}.qx-act .btn:first-child{flex:1}
+.qx-none{border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted);text-align:center;font-size:13px}
+.qx-zoom{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:12px}
+.qx-big{border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:10px;min-height:300px}
+.qx-big img{max-width:100%;max-height:62vh;object-fit:contain}
+.qx-kv{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.qx-kv div{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;font-size:13px}.qx-kv div+div{border-top:1px solid var(--line)}.qx-kv span{color:var(--muted)}.qx-kv b{text-align:right}
+.qx-chip{font-style:normal;color:#fff;padding:2px 9px;border-radius:99px;font-size:12px}
+.spin-s{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--pu-t);border-top-color:var(--pu);animation:qxsp .8s linear infinite;vertical-align:-2px}
+@keyframes qxsp{to{transform:rotate(360deg)}}
+@media (max-width:700px){.qx-zoom{grid-template-columns:1fr}.qx-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
 .modal{position:fixed;inset:0;background:rgba(21,19,29,.45);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;z-index:50;overflow:auto}
 .mbox{background:#fff;border-radius:18px;width:100%;max-width:620px;box-shadow:0 20px 60px rgba(20,10,60,.3);animation:pop .16s ease-out}
 .mbox.wide{max-width:780px}
@@ -395,7 +416,7 @@ table{width:100%;border-collapse:collapse}
   </div>
   <div class="right">
     <div class="asof">Data as of<b id="asof">—</b></div>
-    <a class="btn btn-lime btn-sm" href="https://harold-a-salazar.github.io/tfmrc-payment/" target="_blank" rel="noopener" style="text-decoration:none">💳 Pay Here</a>
+    <button class="btn btn-lime btn-sm" onclick="openQr()" title="Show the QR codes of the card holders you still owe">💳 Pay Here</button>
     <a class="btn-ghost" id="btn-admin" href="admin.html" target="_blank" rel="noopener" title="Import, team &amp; log-ins, dropdown lists, backup" style="text-decoration:none" hidden>⚙ Admin</a>
     <span class="live" id="live" title="Changes from others appear automatically"><i></i>Live</span>
     <div class="me" id="me"></div>
@@ -557,6 +578,15 @@ table{width:100%;border-collapse:collapse}
   </div>
 </div>
 
+<!-- ============ Pay Here (QR codes from the Payment Terminal) ============ -->
+<div class="modal" id="m-qr" hidden onclick="bg(event)">
+  <div class="mbox wide">
+    <div class="mh"><h3 id="qx-title">💳 Scan to Pay</h3><button class="x" onclick="qrClose()">×</button></div>
+    <div class="mb" id="qx-body"></div>
+    <div class="mf"><a class="btn btn-out" href="https://harold-a-salazar.github.io/tfmrc-payment-v2/" target="_blank" rel="noopener" style="text-decoration:none">Open Payment Terminal ↗</a><button class="btn btn-pu ml-auto" onclick="qrClose()">Close</button></div>
+  </div>
+</div>
+
 <!-- ============ Receipt modal ============ -->
 <div class="modal" id="m-rc" hidden onclick="bg(event)">
   <div class="mbox wide">
@@ -651,8 +681,8 @@ const ICON = {
   clip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>'
 };
-const PAY_URL = 'https://harold-a-salazar.github.io/tfmrc-payment/';
-const payBtn = (cls, label) => '<a class="btn btn-lime ' + (cls || '') + '" href="' + PAY_URL + '" target="_blank" rel="noopener">💳 ' + (label || 'Pay Here') + '</a>';
+const PAY_URL = 'https://harold-a-salazar.github.io/tfmrc-payment-v2/';
+const payBtn = (cls, label, holder, bal, soaName) => '<button class="btn btn-lime ' + (cls || '') + '" onclick="openQr(decodeURIComponent(\'' + qa(holder || '') + '\'),' + (Number(bal) || 0) + ',decodeURIComponent(\'' + qa(soaName || '') + '\'))">💳 ' + (label || 'Pay Here') + '</button>';
 const thumb = (id, w) => 'https://drive.google.com/thumbnail?id=' + id + '&sz=w' + (w || 600);
 const qr = (url, s) => 'https://api.qrserver.com/v1/create-qr-code/?size=' + s + 'x' + s + '&margin=4&data=' + encodeURIComponent(url);
 
@@ -1319,7 +1349,7 @@ function renderDetail() {
       '<div class="st p"><div class="k">Outstanding</div><div class="v">' + peso(c.out) + '</div><div class="hint">' + c.unpaid + ' employee(s) unpaid</div></div>' +
     '</div>' +
     (c.per[ME.name] && !c.per[ME.name].holder && c.per[ME.name].bal > 0
-      ? '<div class="mine" style="margin-top:12px;padding:10px 12px"><span>Your share: <b>' + peso(c.per[ME.name].total) + '</b> · Balance <b style="color:var(--pink)">' + peso(c.per[ME.name].bal) + '</b> → pay ' + esc(nick(s.holder)) + '</span>' + payBtn('btn-sm') + '</div>' : '') +
+      ? '<div class="mine" style="margin-top:12px;padding:10px 12px"><span>Your share: <b>' + peso(c.per[ME.name].total) + '</b> · Balance <b style="color:var(--pink)">' + peso(c.per[ME.name].bal) + '</b> → pay ' + esc(nick(s.holder)) + '</span>' + payBtn('btn-sm', '', s.holder, c.per[ME.name].bal, s.name) + '</div>' : '') +
     (c.unassigned ? '<div class="mine" style="background:var(--warn-t);margin-top:12px">⚠ ' + peso(c.unassigned) + ' in items has no one assigned yet — it is not counted in anyone’s share.</div>' : '') +
     '<div class="tabs">' +
       '<button class="' + (UI.tab === 'sum' ? 'on' : '') + '" onclick="setTab(\'sum\')">Split Summary &amp; Payments</button>' +
@@ -1459,6 +1489,113 @@ function renderPeople(list) {
 }
 
 /* ===================== modals ===================== */
+/* ===================== Pay Here: QR codes from the Payment Terminal (live, same Firebase project) =====================
+   Reads pt_meta/main (bank colours) and pt_qrs (QR items). The images stay in the Payment Terminal's Drive folder. */
+const QRX = { on: false, okM: false, okQ: false, meta: null, qrs: {}, cur: null, zoom: null };
+function qrListen() {
+  if (QRX.on) return; QRX.on = true;
+  whenFB().then(F => {
+    F.onSnapshot(F.doc(F.db, 'pt_meta', 'main'), s => { QRX.meta = s.exists() ? s.data() : { banks: [] }; QRX.okM = true; qrPaint(); },
+      e => { QRX.err = errMsg(e); qrPaint(); });
+    F.onSnapshot(F.collection(F.db, 'pt_qrs'), snap => {
+      snap.docChanges().forEach(ch => { if (ch.type === 'removed') delete QRX.qrs[ch.doc.id]; else QRX.qrs[ch.doc.id] = Object.assign({ id: ch.doc.id }, ch.doc.data()); });
+      QRX.okQ = true; qrPaint();
+    }, e => { QRX.err = errMsg(e); qrPaint(); });
+  }).catch(e => { QRX.err = errMsg(e); qrPaint(); });
+}
+const qrLc = x => String(x || '').trim().toLowerCase();
+const qrColor = b => ((QRX.meta && QRX.meta.banks || []).find(x => x.name === b) || {}).color || '#5C4AB7';
+const qrImg = (id, size) => 'https://lh3.googleusercontent.com/d/' + id + '=' + size;
+/** Which Payment Terminal owner is this SOA person? Full name, then nickname, then first name. */
+function qrOwner(n) {
+  const p = person(n), names = [...new Set(Object.values(QRX.qrs).map(q => q.employee))];
+  const emps = (QRX.meta && QRX.meta.employees) || [];
+  return names.find(x => qrLc(x) === qrLc(p.name) || qrLc(x) === qrLc(n)) ||
+    (emps.find(e => p.nick && qrLc(e.nick) === qrLc(p.nick) && names.includes(e.name)) || {}).name ||
+    names.find(x => qrLc(x.split(' ')[0]) === qrLc(String(p.name).split(' ')[0])) || '';
+}
+function qrOf(n) {
+  const o = qrOwner(n);
+  return o ? Object.values(QRX.qrs).filter(q => q.employee === o).sort((a, b) => (a.seq || 0) - (b.seq || 0)) : [];
+}
+/** What the logged-in person still owes, per card holder (open SOAs only). */
+function qrOwed() {
+  const out = {};
+  if (!ME) return out;
+  D.soas.forEach(s => {
+    const c = calc(s.id), p = c && c.per[ME.name];
+    if (!p || p.holder || !(p.bal > 0) || !s.holder) return;
+    const o = out[s.holder] = out[s.holder] || { holder: s.holder, bal: 0, soas: [] };
+    o.bal += p.bal; o.soas.push(s.name || 'SOA');
+  });
+  return out;
+}
+/** holder given = that holder only (from an SOA); none = everyone you owe (or everyone's QR when you owe nothing) */
+function openQr(holder, bal, soaName) {
+  QRX.cur = { holder: holder || '', bal: bal || 0, soaName: soaName || '' };
+  qrListen(); openM('m-qr'); qrPaint();
+}
+function qrCard(q) {
+  return '<div class="qx-card"><div class="qx-top" style="background:' + esc(qrColor(q.bank)) + '"><b>' + esc(q.bank) + '</b><span>' + (q.last4 ? '•••• ' + esc(q.last4) : '') + '</span></div>' +
+    '<div class="qx-img" onclick="qrZoom(\'' + esc(q.id) + '\')" title="Click to enlarge">' +
+      (q.fileId ? '<img src="' + qrImg(q.fileId, 'w500') + '" alt="QR code" referrerpolicy="no-referrer" onerror="qrImgFail(this,\'' + esc(q.fileId) + '\')">' : '<span class="hint">No image attached</span>') + '</div>' +
+    '<div class="qx-nm">' + esc(q.accountName || String(q.employee).toUpperCase()) + '</div>' +
+    '<div class="qx-act"><button class="btn btn-out btn-sm" onclick="qrZoom(\'' + esc(q.id) + '\')">🔍 Enlarge</button>' +
+    '<button class="btn btn-out btn-sm" onclick="qrCopy(this.dataset.t)" data-t="' + esc(q.accountName || q.employee) + '" title="Copy account name">📋</button></div></div>';
+}
+function qrImgFail(img, id) {
+  if (!img.dataset.alt) { img.dataset.alt = 1; img.src = thumb(id, 500); return; }
+  img.replaceWith(Object.assign(document.createElement('span'), { className: 'hint', textContent: 'Image unavailable — open it in the Payment Terminal' }));
+}
+function qrGroup(n, info) {
+  const list = qrOf(n);
+  return '<div class="qx-grp"><div class="qx-gh">' + av(n, 'lg') + '<div><b>Pay ' + esc(person(n).name) + '</b>' +
+    (info ? '<div class="hint">' + info + '</div>' : '') + '</div></div>' +
+    (list.length ? '<div class="qx-grid">' + list.map(qrCard).join('') + '</div>'
+      : '<div class="qx-none">No QR code yet for <b>' + esc(nick(n)) + '</b> — ask ' + esc(nick(n)) + ' for payment details, or add one in the Payment Terminal.</div>') + '</div>';
+}
+function qrPaint() {
+  const box = $('#qx-body'); if (!box || $('#m-qr').hidden || !QRX.cur) return;
+  if (QRX.zoom) return qrZoomPaint();
+  if (QRX.err && !QRX.okQ) { box.innerHTML = '<div class="qx-none">Could not load the QR codes: ' + esc(QRX.err) + '</div>'; return; }
+  if (!QRX.okQ || !QRX.okM) { box.innerHTML = '<div class="qx-none"><span class="spin-s"></span> Loading QR codes…</div>'; return; }
+  const cur = QRX.cur;
+  if (cur.holder) {
+    $('#qx-title').textContent = '💳 Scan to Pay — ' + nick(cur.holder);
+    box.innerHTML = qrGroup(cur.holder, cur.bal ? 'Your balance <b style="color:var(--pink)">' + peso(cur.bal) + '</b>' + (cur.soaName ? ' · ' + esc(cur.soaName) : '') : '');
+    return;
+  }
+  $('#qx-title').textContent = '💳 Scan to Pay';
+  const owed = Object.values(qrOwed()).sort((a, b) => b.bal - a.bal);
+  if (owed.length) {
+    box.innerHTML = '<div class="qx-sum">You still owe <b>' + peso(owed.reduce((a, o) => a + o.bal, 0)) + '</b> to ' + owed.length + ' card holder' + (owed.length > 1 ? 's' : '') + '.</div>' +
+      owed.map(o => qrGroup(o.holder, 'Balance <b style="color:var(--pink)">' + peso(o.bal) + '</b> · ' + esc(o.soas.join(', ')))).join('');
+    return;
+  }
+  const owners = [...new Set(Object.values(QRX.qrs).sort((a, b) => (a.seq || 0) - (b.seq || 0)).map(q => q.employee))];
+  box.innerHTML = '<div class="qx-sum">' + (ME ? 'You have no unpaid balance 🎉 ' : '') + 'Here are everyone’s QR codes.</div>' +
+    (owners.length ? owners.map(o => qrGroup(o, '')).join('') : '<div class="qx-none">No QR codes in the Payment Terminal yet.</div>');
+}
+function qrZoom(id) { QRX.zoom = id; qrZoomPaint(); }
+function qrZoomPaint() {
+  const q = QRX.qrs[QRX.zoom], box = $('#qx-body');
+  if (!q) { QRX.zoom = null; return qrPaint(); }
+  box.innerHTML = '<button class="btn btn-out btn-sm" onclick="QRX.zoom=null;qrPaint()">← Back</button>' +
+    '<div class="qx-zoom"><div class="qx-big">' + (q.fileId ? '<img src="' + qrImg(q.fileId, 's1400') + '" alt="QR code" referrerpolicy="no-referrer" onerror="qrImgFail(this,\'' + esc(q.fileId) + '\')">' : '<span class="hint">No image attached</span>') + '</div>' +
+    '<div class="qx-info"><div class="qx-gh">' + av(q.employee, 'lg') + '<div><b>' + esc(q.employee) + '</b></div></div>' +
+    '<div class="qx-kv"><div><span>Bank</span><b><i class="qx-chip" style="background:' + esc(qrColor(q.bank)) + '">' + esc(q.bank) + '</i></b></div>' +
+    '<div><span>Account name</span><b>' + esc(q.accountName || String(q.employee).toUpperCase()) + '</b></div>' +
+    '<div><span>Account no.</span><b>' + (q.last4 ? '•••• ' + esc(q.last4) : '—') + '</b></div>' +
+    (q.notes ? '<div><span>Notes</span><b>' + esc(q.notes) + '</b></div>' : '') + '</div>' +
+    '<button class="btn btn-out btn-sm" onclick="qrCopy(this.dataset.t)" data-t="' + esc(q.accountName || q.employee) + '">📋 Copy name</button> ' +
+    (q.link ? '<a class="btn btn-out btn-sm" href="' + esc(q.link) + '" target="_blank" rel="noopener" style="text-decoration:none">Open in Drive ↗</a>' : '') +
+    '<p class="hint" style="margin-top:12px">After paying, record it in the SOA (or tell the card holder) so your balance is updated.</p></div></div>';
+}
+function qrClose() { QRX.zoom = null; QRX.cur = null; closeM('m-qr'); }
+async function qrCopy(t) {
+  try { await navigator.clipboard.writeText(t); toast('Copied: ' + t); } catch (e) { toast('Copy was blocked by the browser.', true); }
+}
+
 function openM(id) { $('#' + id).hidden = false; }
 function closeM(id) {
   if (id === 'm-item' && IM && IM.queue.length) {
