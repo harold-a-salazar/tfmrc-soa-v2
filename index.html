@@ -337,6 +337,11 @@ table{width:100%;border-collapse:collapse}
 .ring::before{content:'';position:absolute;inset:-7px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:var(--lime);animation:sp 1s linear infinite}
 .ring .av{width:118px;height:118px;font-size:34px;border:4px solid rgba(255,255,255,.9);box-shadow:0 12px 36px rgba(20,10,60,.35)}
 .gate .wel{font-size:13px;opacity:.85;letter-spacing:.04em}
+.bdots{display:flex;gap:10px;margin-bottom:20px}
+.bdots i{width:14px;height:14px;border-radius:50%;background:var(--lime,#C8E878);animation:bdot 1.2s ease-in-out infinite}
+.bdots i:nth-child(2){animation-delay:.15s}.bdots i:nth-child(3){animation-delay:.3s}
+@keyframes bdot{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-14px);opacity:1}}
+#splash .wel{font-size:15px;opacity:.95}
 .gate .who{font-size:24px;font-weight:800;margin:4px 0 6px}
 .gate .role{margin-top:12px}
 .dots::after{content:'';animation:dt 1.2s steps(4) infinite}
@@ -641,11 +646,9 @@ table{width:100%;border-collapse:collapse}
 <!-- ============ Welcome / loading ============ -->
 <div class="gate" id="splash" hidden>
   <div class="gate-in">
-    <div class="ring" id="sp-av"></div>
-    <div class="wel">Welcome back,</div>
-    <div class="who" id="sp-name"></div>
-    <div class="wel dots" id="sp-msg">Loading your SOA portal</div>
-    <div class="role" id="sp-role"></div>
+    <div class="bdots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wel" id="sp-msg" role="status">Loading, please wait…</div>
+    <div id="sp-av" hidden></div><div id="sp-name" hidden></div><div id="sp-role" hidden></div>
     <div id="sp-err" hidden style="margin-top:18px;max-width:420px">
       <div class="err" id="sp-errmsg" style="text-align:center"></div>
       <div style="display:flex;gap:8px;justify-content:center;margin-top:10px">
@@ -2007,7 +2010,7 @@ function showSplash(user, msg) {
   ME = user;
   $('#sp-av').innerHTML = av(user.name);
   $('#sp-name').textContent = user.nick || user.name;
-  $('#sp-msg').textContent = msg || 'Loading your SOA portal';
+  $('#sp-msg').textContent = 'Loading, please wait…';
   $('#sp-role').innerHTML = roleBadge(user.role);
 }
 async function boot(snap) {
@@ -2078,7 +2081,7 @@ function start() {
   if (pass && history.replaceState) history.replaceState(null, '', location.pathname);   // remove it from the address bar
   if (pass) {
     $('#login').hidden = true; $('#splash').hidden = false;
-    $('#sp-name').textContent = ''; $('#sp-msg').textContent = 'Signing you in';
+    $('#sp-name').textContent = ''; $('#sp-msg').textContent = 'Loading, please wait…';
     call('ssoLogin', pass).then(r => {
       // same as a normal log-in
       SESSION = { token: r.token, user: r.user }; saveSession();
